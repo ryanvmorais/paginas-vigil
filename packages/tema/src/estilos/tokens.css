@@ -29,13 +29,16 @@
   --field: #64748b;
   --focus: #1d4ed8;
 
-  /* Acento dos dois produtos. O de cada página é escolhido na seção 3. */
+  /* Acento dos três produtos. O de cada página é escolhido na seção 3. */
   --acc-web: #0f172a;
   --on-acc-web: #ffffff;
   --acc-mail: #2563eb;
   --on-acc-mail: #ffffff;
+  --acc-tls: #6d28d9;
+  --on-acc-tls: #ffffff;
   --link-web: #0f172a;
   --link-mail: #1d4ed8;
+  --link-tls: #6d28d9;
 
   /* Estados de sucesso e de falha. */
   --ok: #166534;
@@ -93,8 +96,11 @@
     --on-acc-web: #0f172a;
     --acc-mail: #60a5fa;
     --on-acc-mail: #0b1220;
+    --acc-tls: #a78bfa;
+    --on-acc-tls: #0b1220;
     --link-web: #f1f5f9;
     --link-mail: #93c5fd;
+    --link-tls: #c4b5fd;
 
     --ok: #86efac;
     --ok-bg: #12301f;
@@ -111,7 +117,7 @@
 }
 
 /* 3. Acento por produto
- * O `Pagina.astro` escreve `data-produto` no `<html>`. Os componentes usam `--acc`, `--on-acc` e
+ * O `Pagina.astro` escreve `data-produto` no `<html>` (um dos três de `produtos.ts`). Os componentes usam `--acc`, `--on-acc` e
  * `--link` e não sabem de qual produto são. */
 :root[data-produto="webvigil"] {
   --acc: var(--acc-web);
@@ -123,4 +129,10 @@
   --acc: var(--acc-mail);
   --on-acc: var(--on-acc-mail);
   --link: var(--link-mail);
+}
+
+:root[data-produto="tlsvigil"] {
+  --acc: var(--acc-tls);
+  --on-acc: var(--on-acc-tls);
+  --link: var(--link-tls);
 }

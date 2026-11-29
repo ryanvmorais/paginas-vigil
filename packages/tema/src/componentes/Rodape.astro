@@ -1,8 +1,9 @@
 ---
 /**
- * @file Rodapé: nome e licença, link do outro produto, item extra opcional, política e o seletor de idioma.
+ * @file Rodapé: nome e licença, links dos outros produtos, item extra opcional, política e o seletor de idioma.
  *
- * O item extra, se um site precisar de um, entra no `slot`, ao lado do link do outro produto. A
+ * Os outros produtos vêm de `outrosProdutos`, na ordem de `PRODUTOS`, sem o da página (spec 007, ADR-1).
+ * O item extra, se um site precisar de um, entra no `slot`, depois desses links. A
  * navegação do rodapé tem rótulo próprio, vindo de `textos.ts`; o seletor de idioma é o mesmo do
  * cabeçalho (RF-09).
  *
@@ -14,19 +15,21 @@
 import type { Idioma } from "../idiomas";
 import { validarIdMedicao } from "../medicao";
 import { POLITICA } from "../politica";
+import { outrosProdutos, type Produto } from "../produtos";
 import { textos } from "../textos";
 import SeletorIdioma from "./SeletorIdioma.astro";
 
 export interface Props {
   nome: string;
   licenca: string;
-  outroProduto: { nome: string; href: string };
+  /** Produto da página: fica fora da lista de outros produtos. */
+  produto: Produto;
   idioma: Idioma;
   /** Caminho da página na versão atual; vai ao seletor de idioma. */
   caminho: string;
 }
 
-const { nome, licenca, outroProduto, idioma, caminho } = Astro.props;
+const { nome, licenca, produto, idioma, caminho } = Astro.props;
 const t = textos[idioma].rodape;
 const politica = POLITICA[idioma];
 const comMedicao = validarIdMedicao(import.meta.env.PUBLIC_GA_MEASUREMENT_ID) !== undefined;
@@ -39,7 +42,9 @@ const comMedicao = validarIdMedicao(import.meta.env.PUBLIC_GA_MEASUREMENT_ID) !=
     </span>
     <div class="links">
       <nav aria-label={t.maisProjetos}>
-        <a href={outroProduto.href}>{outroProduto.nome}</a>
+        {outrosProdutos(produto, idioma).map((link) => (
+          <a href={link.href}>{link.nome}</a>
+        ))}
         <slot />
       </nav>
       <div class="legal">

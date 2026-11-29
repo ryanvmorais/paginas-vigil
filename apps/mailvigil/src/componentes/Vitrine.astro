@@ -21,7 +21,6 @@ import Rodape from "@paginas-vigil/tema/componentes/Rodape.astro";
 import Secao from "@paginas-vigil/tema/componentes/Secao.astro";
 import Terminal from "@paginas-vigil/tema/componentes/Terminal.astro";
 import Topo from "@paginas-vigil/tema/componentes/Topo.astro";
-import { caminhoNoIdioma } from "@paginas-vigil/tema/caminhos";
 import type { Idioma } from "@paginas-vigil/tema/idiomas";
 import Pagina from "@paginas-vigil/tema/layouts/Pagina.astro";
 
@@ -47,7 +46,6 @@ const dmarcFacil = DMARC_FACIL[idioma];
 const caminho = Astro.url.pathname;
 
 const REPOSITORIO = "https://github.com/ryanvmorais/mailvigil";
-const OUTRO_PRODUTO = "https://webvigil.ryanmorais.com.br";
 // O README em português leva ao `README.pt-BR.md`; o de inglês, ao `README.md` (raiz do repositório).
 const leiame = idioma === "pt" ? `${REPOSITORIO}/blob/main/README.pt-BR.md` : REPOSITORIO;
 
@@ -159,7 +157,7 @@ const grupos = Object.values(t.faz.grupos).map((grupo) => ({
   <Rodape
     nome={t.nome}
     licenca="Apache-2.0"
-    outroProduto={{ nome: "WebVigil", href: `${OUTRO_PRODUTO}${caminhoNoIdioma("/", idioma)}` }}
+    produto="mailvigil"
     idioma={idioma}
     caminho={caminho}
   />

@@ -9,6 +9,8 @@
     "moduleResolution": "Bundler",
     // `import type` explícito no que é só tipo: o bundler apaga o resto sem adivinhar.
     "verbatimModuleSyntax": true,
+    // Aceita `import "./x.ts"`: um módulo do tema que o Node também carrega sem bundler precisa da extensão.
+    "allowImportingTsExtensions": true,
 
     // --- Só checar, nunca emitir ---
     // Quem compila é o Astro (e o Vitest para os testes); o `tsc` e o `astro check` só verificam.
