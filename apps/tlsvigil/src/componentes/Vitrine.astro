@@ -1,0 +1,138 @@
+---
+/**
+ * @file Página do TLSVigil montada com os blocos do tema, no idioma pedido.
+ *
+ * Segue a estrutura do design da spec 007: cabeçalho, topo com o comando, terminal com a saída real, os
+ * três passos do repositório-modelo (ADR-2), o aviso com a issue da mesma conferência (ADR-4), o que ele
+ * confere e em que se pode confiar, o que ele não faz, a chamada final e o rodapé. O botão primário leva
+ * ao repositório-modelo, no topo e no fim; o secundário do fim, ao README no idioma da página (ADR-5). Os
+ * textos vêm de `textos.ts`, a saída do terminal de `terminais.ts` e a issue de `issue.ts`. As duas
+ * páginas (`/` e `/en/`) só diferem no idioma que passam para cá.
+ */
+import Botao from "@paginas-vigil/tema/componentes/Botao.astro";
+import Cabecalho from "@paginas-vigil/tema/componentes/Cabecalho.astro";
+import ChamadaFinal from "@paginas-vigil/tema/componentes/ChamadaFinal.astro";
+import Comando from "@paginas-vigil/tema/componentes/Comando.astro";
+import Grupos from "@paginas-vigil/tema/componentes/Grupos.astro";
+import Limites from "@paginas-vigil/tema/componentes/Limites.astro";
+import Passos from "@paginas-vigil/tema/componentes/Passos.astro";
+import Rodape from "@paginas-vigil/tema/componentes/Rodape.astro";
+import Secao from "@paginas-vigil/tema/componentes/Secao.astro";
+import Terminal from "@paginas-vigil/tema/componentes/Terminal.astro";
+import Topo from "@paginas-vigil/tema/componentes/Topo.astro";
+import type { Idioma } from "@paginas-vigil/tema/idiomas";
+import Pagina from "@paginas-vigil/tema/layouts/Pagina.astro";
+
+import { issue } from "../issue";
+import { saidaTerminal } from "../terminais";
+import { textos } from "../textos";
+import IssueDoAviso from "./Issue.astro";
+import Logo from "./Logo.astro";
+
+export interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = textos[idioma];
+const caminho = Astro.url.pathname;
+
+const REPOSITORIO = "https://github.com/ryanvmorais/tlsvigil";
+// O modelo só tem README em inglês; a página em português diz isso no texto do primeiro passo (RF-08).
+const MODELO = "https://github.com/ryanvmorais/tlsvigil-template";
+const MARKETPLACE = "https://github.com/marketplace/actions/tlsvigil";
+// O README em português leva ao `README.pt-BR.md`; o de inglês, ao `README.md` (raiz do repositório).
+const leiame = idioma === "pt" ? `${REPOSITORIO}/blob/main/README.pt-BR.md` : REPOSITORIO;
+
+// O link do Marketplace entra no texto do primeiro passo, que vai por `set:html`: o rótulo é texto nosso.
+const linkMarketplace = `<a href="${MARKETPLACE}" target="_blank" rel="noopener">${t.como.marketplace}</a>`;
+const passos = Object.values(t.como.passos).map((passo) => ({
+  titulo: passo.titulo,
+  texto: passo.texto.replace("{marketplace}", linkMarketplace),
+}));
+const grupos = Object.values(t.faz.grupos).map((grupo) => ({
+  titulo: grupo.titulo,
+  intro: grupo.intro,
+  itens: Object.values(grupo.itens),
+}));
+---
+
+<Pagina
+  produto="tlsvigil"
+  idioma={idioma}
+  caminho={caminho}
+  titulo={t.meta.titulo}
+  descricao={t.meta.descricao}
+  imagemSocialAlt={t.meta.imagemAlt}
+>
+  <Cabecalho
+    nome={t.nome}
+    caminho={caminho}
+    idioma={idioma}
+    navegacao={[
+      { href: "#como-funciona", rotulo: t.navegacao.como },
+      { href: "#aviso", rotulo: t.navegacao.aviso },
+      { href: "#o-que-faz", rotulo: t.navegacao.faz },
+      { href: "#instalar", rotulo: t.navegacao.instalar },
+    ]}
+  >
+    <Logo slot="logo" />
+  </Cabecalho>
+  <main>
+    <Topo titulo={t.topo.titulo} apoio={t.topo.apoio} fina={t.topo.fina}>
+      <Fragment slot="acoes">
+        <Botao href={MODELO} variante="primario" target="_blank" rel="noopener">
+          {t.topo.usarModelo}
+        </Botao>
+        <Botao href="#como-funciona" variante="secundario">
+          {t.topo.comoFunciona}
+        </Botao>
+      </Fragment>
+      <Comando slot="comando" comando={t.topo.comando} idioma={idioma} />
+    </Topo>
+
+    <div class="envoltorio terminal">
+      <Terminal rotulo={t.terminal.rotulo} titulo={t.terminal.titulo} comando={t.terminal.comando}>
+        <Fragment set:html={saidaTerminal[idioma]} />
+      </Terminal>
+    </div>
+
+    <Secao id="como-funciona" titulo={t.como.titulo} lead={t.como.lead}>
+      <Passos passos={passos} rotuloPasso={t.como.rotuloPasso} />
+    </Secao>
+
+    <Secao id="aviso" titulo={t.aviso.titulo} lead={t.aviso.lead}>
+      <IssueDoAviso
+        issue={issue[idioma]}
+        selo={t.aviso.selo}
+        origem={t.aviso.origem}
+        legenda={t.aviso.legenda}
+      />
+    </Secao>
+
+    <Secao id="o-que-faz" titulo={t.faz.titulo}>
+      <Grupos grupos={grupos} />
+    </Secao>
+
+    <Limites titulo={t.limites.titulo}>
+      <p>{t.limites.texto}</p>
+    </Limites>
+
+    <ChamadaFinal titulo={t.final.titulo} texto={t.final.texto}>
+      <Botao href={MODELO} variante="primario" target="_blank" rel="noopener">
+        {t.topo.usarModelo}
+      </Botao>
+      <Botao href={leiame} variante="secundario" target="_blank" rel="noopener">
+        {t.final.docs}
+      </Botao>
+    </ChamadaFinal>
+  </main>
+  <Rodape nome={t.nome} licenca="Apache-2.0" produto="tlsvigil" idioma={idioma} caminho={caminho} />
+</Pagina>
+
+<style>
+  /* O terminal fica logo abaixo do topo, com um respiro curto antes da primeira seção. */
+  .terminal {
+    padding-bottom: 8px;
+  }
+</style>

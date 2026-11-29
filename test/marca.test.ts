@@ -1,5 +1,5 @@
 /**
- * @file Teste da marca dos dois sites: favicon, `apple-touch-icon` e imagem social.
+ * @file Teste da marca de cada site: favicon, `apple-touch-icon` e imagem social.
  *
  * O traçado do logo existe em dois lugares por app (o `Logo.astro` do cabeçalho e o `favicon.svg` de
  * `public/`) e é o mesmo dos SVGs oficiais das ferramentas. Sem um teste que os compare, um deles
@@ -12,8 +12,11 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { PRODUTOS } from "../packages/tema/src/produtos";
+
 const RAIZ = join(import.meta.dirname, "..");
-const APPS = ["webvigil", "mailvigil"] as const;
+/** Os apps do repositório, um por produto da lista do tema (spec 007, ADR-1). */
+const APPS = PRODUTOS.map(({ id }) => id);
 const IDIOMAS = ["pt", "en"] as const;
 
 // Menos de 1 MB: o limite que o GitHub e as redes aceitam para a imagem de compartilhamento.

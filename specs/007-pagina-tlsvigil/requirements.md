@@ -1,6 +1,6 @@
 ---
 feature: Página do TLSVigil — site novo, em português e em inglês, com marca, hospedagem e publicação
-status: aprovado
+status: em andamento
 date: 2026-11-28
 related: [002-tema, 003-medicao, 004-pagina-webvigil, 005-pagina-mailvigil, 006-hospedagem]
 origin: conception

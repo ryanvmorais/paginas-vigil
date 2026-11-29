@@ -1,6 +1,6 @@
 ---
 feature: Página do TLSVigil — site novo, em português e em inglês, com marca, hospedagem e publicação
-status: aprovado
+status: em andamento
 date: 2026-11-28
 related: [002-tema, 003-medicao, 004-pagina-webvigil, 005-pagina-mailvigil, 006-hospedagem]
 origin: conception
@@ -49,41 +49,48 @@ ar; o site fora do deploy; os textos; a publicação; a verificação final.
 
 ## Etapa 1 — O site, fora do deploy
 
-- [ ] `apps/tlsvigil/`: `package.json`, `astro.config.mjs` (`site` em `https://tlsvigil.ryanmorais.com.br`,
+- [x] `apps/tlsvigil/`: `package.json`, `astro.config.mjs` (`site` em `https://tlsvigil.ryanmorais.com.br`,
       `build.inlineStylesheets: "never"`, o `vite.envDir` da raiz e o `verificar-dist` no `build`), `tsconfig.json`
       e `wrangler.json` (domínio próprio, `dist/` como ativos, página 404, sem `workers.dev` nem pré-visualização),
       no formato dos outros dois. — RF-01, RF-13
-- [ ] Conferência real da ferramenta (ADR-3): a 1.0.0 do PyPI, de forma efêmera, com os limites padrão, contra
+- [x] Conferência real da ferramenta (ADR-3): a 1.0.0 do PyPI, de forma efêmera, com os limites padrão, contra
       `example.com` (certificado e domínio), `expired.badssl.com` e `wrong.host.badssl.com`, em `pt-BR` e em
       inglês; a saída do terminal e a issue (título e corpo, pelas funções da ferramenta que os montam) anotadas
       no `fatos.md`. Uma execução com erro de rede é refeita, não usada. — RF-02, RF-05, RF-06, ADR-3
-- [ ] `apps/tlsvigil/src/terminais.ts`: a saída real de cada idioma como HTML, com as classes e tags do
+- [x] `apps/tlsvigil/src/terminais.ts`: a saída real de cada idioma como HTML, com as classes e tags do
       `terminal.css`. — RF-06, ADR-3
-- [ ] `apps/tlsvigil/src/issue.ts` e um teste que confere que a issue e o terminal contam a mesma história (os
+- [x] `apps/tlsvigil/src/issue.ts` e um teste que confere que a issue e o terminal contam a mesma história (os
       mesmos hosts e estados), visto falhando com um estado trocado. — RF-05, ADR-4
-- [ ] `apps/tlsvigil/src/componentes/Issue.astro`: o bloco da issue do design, só com tokens e a escala `--fs-*`,
+- [x] `apps/tlsvigil/src/componentes/Issue.astro`: o bloco da issue do design, só com tokens e a escala `--fs-*`,
       sem `style=`. — RF-05, ADR-4
-- [ ] `apps/tlsvigil/src/componentes/Logo.astro`: o cadeado com o olho, em `currentColor`, com o traçado do logo
+- [x] `apps/tlsvigil/src/componentes/Logo.astro`: o cadeado com o olho, em `currentColor`, com o traçado do logo
       da ferramenta. — RF-10
-- [ ] `apps/tlsvigil/src/textos.ts` e `textos.test.ts`: os dicionários `pt` e `en` com a estrutura da página e
+- [x] `apps/tlsvigil/src/textos.ts` e `textos.test.ts`: os dicionários `pt` e `en` com a estrutura da página e
       texto de rascunho tirado do `fatos.md` (revisto na Etapa 2); a paridade nas duas direções. — RF-07, RF-08
-- [ ] `apps/tlsvigil/src/componentes/Vitrine.astro` e `Erro404.astro`, e `src/pages/` (`index` e `404` em
+- [x] `apps/tlsvigil/src/componentes/Vitrine.astro` e `Erro404.astro`, e `src/pages/` (`index` e `404` em
       português e em `en/`): a estrutura do design, o menu com as quatro seções, os botões e destinos do ADR-5 e o
       link do Marketplace no passo do modelo. — RF-01, RF-04, RF-09, ADR-2, ADR-5
-- [ ] `apps/tlsvigil/public/`: `favicon.svg` (o traçado do logo, no acento, com a variante escura),
+- [x] `apps/tlsvigil/public/`: `favicon.svg` (o traçado do logo, no acento, com a variante escura),
       `apple-touch-icon.png` (180 px), `social-pt.png` e `social-en.png` (1280 x 640, com o título de rascunho e
       um recorte do terminal, refeitas na Etapa 2) e `.well-known/security.txt` com `Expires`. — RF-10, RF-13
-- [ ] `.github/lighthouse/tlsvigil-mobile.json` e `tlsvigil-desktop.json` (os mesmos limites dos outros dois;
+- [x] `.github/lighthouse/tlsvigil-mobile.json` e `tlsvigil-desktop.json` (os mesmos limites dos outros dois;
       `collect.url` só com `/index.html` e `/en/index.html`) e o site na matriz do `lighthouse.yml`. — RNF-02, RNF-04
-- [ ] `test/`: o site novo em `hospedagem.test.ts`, `marca.test.ts` e `terminal.test.ts` (as listas vindas de
+- [x] `test/`: o site novo em `hospedagem.test.ts`, `marca.test.ts` e `terminal.test.ts` (as listas vindas de
       `PRODUTOS` onde couber) e o endereço do TLSVigil no teste de endereços da Etapa 0; o teste do
       `security.txt` cobre o site novo. — RF-10, RF-13, RNF-05
-- [ ] `.github/ISSUE_TEMPLATE/bug_report.yml`: o TLSVigil entre os sites. — RF-15
-- [ ] Conferir em Chrome, a 360, 390, 430, 768 e 1280 px, claro e escuro, nos dois idiomas: nada corta nem
+- [x] `.github/ISSUE_TEMPLATE/bug_report.yml`: o TLSVigil entre os sites. — RF-15
+- [x] Conferir em Chrome, a 360, 390, 430, 768 e 1280 px, claro e escuro, nos dois idiomas: nada corta nem
       estoura, o terminal rola para o lado no celular sem recorte de linha, os hosts da issue não quebram no meio, e
-      o selo e o rótulo do estado cumprem 4,5:1. — RF-05, RF-06, RNF-02
-- [ ] Portão de qualidade, `verificar-dist` com e sem medição nos três sites e Lighthouse nos seis perfis. —
-      Resultado:
+      o selo e o rótulo do estado cumprem 4,5:1. — RF-05, RF-06, RNF-02 — Resultado: nos 20 casos, nada estoura,
+      o terminal rola no celular e no tablet e cabe a 1280 px, a caixa da saída cobre a linha mais larga, nenhum host
+      nem rótulo da issue quebra e o axe-core não acusa violação (contraste incluso).
+- [x] Portão de qualidade, `verificar-dist` com e sem medição nos três sites e Lighthouse nos seis perfis. —
+      Resultado: verde (Prettier, ESLint, typecheck, 573 testes, os três builds com e sem medição, `verificar-dist`
+      sem problemas). Lighthouse dos dois perfis novos, com o banner aberto: 1,0 em desempenho, acessibilidade, boas
+      práticas e SEO, nas duas páginas, no celular e no desktop; os quatro perfis dos outros sites não mudaram nesta
+      etapa e rodam no CI do PR. Vistos falhando: a issue com um rótulo trocado (`issue.test.ts`); o traçado do
+      favicon, o nome e a rota do `wrangler.json`, o `Canonical` e o `Expires` do `security.txt`, o endereço do
+      `astro.config.mjs` e uma classe de cor fora do `terminal.css`, cada um no TLSVigil.
 
 ## Etapa 2 — Textos
 

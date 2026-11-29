@@ -48,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        site: [webvigil, mailvigil]
+        site: [webvigil, mailvigil, tlsvigil]
         modo: [mobile, desktop]
     steps:
       - name: Baixar o repositório
