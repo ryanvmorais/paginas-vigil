@@ -31,12 +31,13 @@ import { caminhoNoIdioma, outroIdioma } from "../caminhos";
 import Consentimento from "../componentes/Consentimento.astro";
 import type { Idioma } from "../idiomas";
 import { validarIdMedicao } from "../medicao";
+import type { Produto } from "../produtos";
 import jetbrainsMono400 from "../fontes/jetbrains-mono-400.woff2?url";
 import sora800 from "../fontes/sora-800.woff2?url";
 
 export interface Props {
   /** Produto da página: escolhe o acento de cor (`data-produto`). */
-  produto: "webvigil" | "mailvigil";
+  produto: Produto;
   /** Idioma da página. */
   idioma: Idioma;
   /** Caminho da página na versão atual (`/`, `/en/`, `/x/`); `Astro.url.pathname` serve. */

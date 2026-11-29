@@ -11,6 +11,7 @@
     "./consentimento": "./src/consentimento.ts",
     "./medicao": "./src/medicao.ts",
     "./politica": "./src/politica.ts",
+    "./produtos": "./src/produtos.ts",
     "./layouts/*": "./src/layouts/*",
     "./componentes/*": "./src/componentes/*"
   },

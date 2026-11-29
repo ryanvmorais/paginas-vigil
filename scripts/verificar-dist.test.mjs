@@ -636,6 +636,85 @@ describe("verificarHtml: destinos externos dos botões (RF-06)", () => {
   });
 });
 
+describe("verificarHtml: rodapé com os outros produtos (regra 9, RF-11)", () => {
+  const WEB = "https://webvigil.ryanmorais.com.br";
+  const MAIL = "https://mailvigil.ryanmorais.com.br";
+  const TLS = "https://tlsvigil.ryanmorais.com.br";
+
+  // Página com `data-produto` e um rodapé com os links dados, mais a política e o seletor de idioma, que
+  // não levam a produto e ficam fora da comparação.
+  const comRodape = ({ produto = "webvigil", lang = "pt-BR", links = [] } = {}) => {
+    const nav = links.map((href) => `<a href="${href}">x</a>`).join("");
+    return pagina({
+      lang: ` lang="${lang}" data-produto="${produto}"`,
+      cabeca: CABECA_BILINGUE,
+      corpo: `<main></main><footer><nav>${nav}</nav><a href="https://ryanmorais.com.br/politica-de-privacidade/">p</a><a href="/en/" hreflang="en">EN</a></footer>`,
+    });
+  };
+
+  it("aceita o rodapé com os outros dois, na ordem e no idioma (controle positivo)", () => {
+    expect(verificarHtml(comRodape({ links: [`${MAIL}/`, `${TLS}/`] }))).toEqual([]);
+    expect(
+      verificarHtml(
+        comRodape({ produto: "mailvigil", lang: "en", links: [`${WEB}/en/`, `${TLS}/en/`] }),
+      ),
+    ).toEqual([]);
+  });
+
+  it("acusa o rodapé que leva ao próprio produto", () => {
+    const problemas = verificarHtml(comRodape({ links: [`${WEB}/`, `${MAIL}/`, `${TLS}/`] }));
+    expect(problemas).toHaveLength(1);
+    expect(problemas[0]).toMatch(/^rodapé leva a/);
+  });
+
+  it("acusa o rodapé sem um dos outros produtos", () => {
+    expect(verificarHtml(comRodape({ links: [`${MAIL}/`] }))).toHaveLength(1);
+  });
+
+  it("acusa a ordem trocada", () => {
+    expect(verificarHtml(comRodape({ links: [`${TLS}/`, `${MAIL}/`] }))).toHaveLength(1);
+  });
+
+  it("acusa o link para a versão do outro idioma", () => {
+    expect(verificarHtml(comRodape({ lang: "en", links: [`${MAIL}/`, `${TLS}/`] }))).toHaveLength(
+      1,
+    );
+  });
+
+  it("ignora um link de produto fora do rodapé", () => {
+    const html = comRodape({ links: [`${MAIL}/`, `${TLS}/`] }).replace(
+      "<main></main>",
+      `<main><a href="${WEB}/">no texto</a></main>`,
+    );
+    expect(verificarHtml(html)).toEqual([]);
+  });
+
+  it("ignora um rodapé dentro de comentário", () => {
+    const html = comRodape({ links: [`${MAIL}/`, `${TLS}/`] }).replace(
+      "<main></main>",
+      `<main></main><!-- <footer><a href="${WEB}/">x</a></footer> -->`,
+    );
+    expect(verificarHtml(html)).toEqual([]);
+  });
+
+  it("acusa a página com data-produto sem rodapé", () => {
+    const html = pagina({ lang: ' lang="pt-BR" data-produto="webvigil"' });
+    expect(verificarHtml(html)).toEqual(["página com data-produto sem <footer>"]);
+  });
+
+  it("acusa um data-produto que não está em PRODUTOS", () => {
+    expect(verificarHtml(comRodape({ produto: "outrovigil" }))).toEqual([
+      "data-produto fora de PRODUTOS: outrovigil",
+    ]);
+  });
+
+  it("não se aplica a página sem data-produto", () => {
+    expect(verificarHtml(pagina({ corpo: `<footer><a href="${WEB}/">x</a></footer>` }))).toEqual(
+      [],
+    );
+  });
+});
+
 describe("verificarHospedagem: regra 8 (RF-02, RF-03, RF-07)", () => {
   const SITE = "https://exemplo.test";
   const NOINDEX = '<meta name="robots" content="noindex">';

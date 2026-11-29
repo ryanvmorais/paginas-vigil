@@ -27,8 +27,6 @@ const { idioma } = Astro.props;
 const t = textos[idioma];
 const tema = textosTema[idioma].naoEncontrada;
 const inicio = caminhoNoIdioma("/", idioma);
-
-const OUTRO_PRODUTO = "https://webvigil.ryanmorais.com.br";
 ---
 
 <Pagina
@@ -45,11 +43,5 @@ const OUTRO_PRODUTO = "https://webvigil.ryanmorais.com.br";
   <main>
     <NaoEncontrada nome={t.nome} idioma={idioma} />
   </main>
-  <Rodape
-    nome={t.nome}
-    licenca="Apache-2.0"
-    outroProduto={{ nome: "WebVigil", href: `${OUTRO_PRODUTO}${inicio}` }}
-    idioma={idioma}
-    caminho={inicio}
-  />
+  <Rodape nome={t.nome} licenca="Apache-2.0" produto="mailvigil" idioma={idioma} caminho={inicio} />
 </Pagina>

@@ -2,8 +2,8 @@
  * @file Confere o HTML que o build do Astro gerou: sem inline, com a marcação de idioma, com a medição
  * coerente e com todo recurso dentro da política de segurança de conteúdo (CSP).
  *
- * Oito regras (mais a da página `noindex`), todas guardadas aqui para não dependerem de alguém
- * lembrar (specs 002, 003, 004 e 006):
+ * Nove regras (mais a da página `noindex`), todas guardadas aqui para não dependerem de alguém
+ * lembrar (specs 002, 003, 004, 006 e 007):
  *
  * 1. **Sem inline (RNF-01).** A política de segurança de conteúdo (CSP) do deploy não vai permitir
  *    `unsafe-inline`. O Astro decide sozinho inserir um estilo ou script pequeno direto no HTML, então
@@ -25,6 +25,9 @@
  *    `sitemap.xml`, `404.html` e `en/404.html`; a CSP do `_headers` é a de `politicaCsp` para o modo de
  *    medição que o HTML da página inicial mostra; o `sitemap.xml` lista só as duas páginas, com os mesmos
  *    `canonical` e `hreflang` que elas declaram; e as duas 404 levam `noindex`.
+ * 9. **Rodapé (RF-11, spec 007).** Em página com `data-produto` no `<html>`, o `<footer>` leva aos outros
+ *    produtos de `PRODUTOS`, na ordem da lista e no idioma da página, e não ao próprio. É aqui, no HTML
+ *    gerado, que um app que passasse ao rodapé o produto errado apareceria.
  *
  * Página com `<meta name="robots" content="noindex">` (a 404, spec 006) segue o caminho oposto
  * das regras 2 e 7: não pode ter `canonical`, `alternate` nem `og:*`; as demais regras valem como
@@ -39,6 +42,7 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { PRODUTOS, outrosProdutos } from "../packages/tema/src/produtos.ts";
 import { medicaoValida, politicaCsp, urlPermitida } from "./csp.mjs";
 
 // Valores de `hreflang` que toda página bilíngue precisa declarar em `<link rel="alternate">`.
@@ -316,8 +320,91 @@ const conferirSemIndexacao = (tags) => {
   return problemas;
 };
 
+// Comentário ou a abertura/fechamento do `<footer>`, o que vier primeiro (o grupo 1 é a barra do fechamento).
+const COMENTARIO_OU_RODAPE = new RegExp(
+  `${COMENTARIO.source}|<(/?)footer(?![a-z0-9-])[^>]*>`,
+  "gi",
+);
+
 /**
- * Confere um documento HTML contra as regras de "sem inline", de medição, de CSP, de âncoras, de destinos e de marcação de idioma.
+ * Acha o trecho do `<footer>` fora de comentários, numa passada só, como o `lerTags`: apagar os
+ * comentários antes com `replace` poderia formar um `<!--` novo (CodeQL
+ * `js/incomplete-multi-character-sanitization`).
+ *
+ * @param {string} html - documento HTML
+ * @returns {string | undefined} o HTML de dentro do primeiro `<footer>`, ou `undefined` sem rodapé
+ */
+const trechoDoRodape = (html) => {
+  let inicio;
+  for (const casamento of html.matchAll(COMENTARIO_OU_RODAPE)) {
+    const barra = casamento[1];
+    if (barra === undefined) {
+      continue; // comentário
+    }
+    if (barra === "" && inicio === undefined) {
+      inicio = casamento.index + casamento[0].length;
+    } else if (barra === "/" && inicio !== undefined) {
+      return html.slice(inicio, casamento.index);
+    }
+  }
+  return undefined;
+};
+
+// Idioma publicado de cada `lang` que o `Pagina.astro` escreve no `<html>`.
+const IDIOMA_DO_LANG = { "pt-BR": "pt", en: "en" };
+
+/**
+ * Diz se um endereço leva a um dos sites de `PRODUTOS` (a raiz ou qualquer página dele).
+ *
+ * @param {string} href - destino de um link
+ * @returns {boolean} `true` se o destino está no domínio de um produto
+ */
+const levaAProduto = (href) =>
+  PRODUTOS.some(({ endereco }) => href === endereco || href.startsWith(`${endereco}/`));
+
+/**
+ * Regra 9: confere que o rodapé leva aos outros produtos, na ordem e no idioma, e não ao próprio.
+ *
+ * Só vale em página com `data-produto` no `<html>` (as do `Pagina.astro`). Os links do rodapé que não
+ * levam a um produto (a política, o seletor de idioma) não entram na comparação.
+ *
+ * @param {string} html - documento HTML completo
+ * @param {{ nome: string, atributos: Map<string, string> }[]} tags - tags do documento
+ * @returns {string[]} um texto por problema encontrado
+ */
+const conferirRodape = (html, tags) => {
+  const raiz = tags.find(({ nome }) => nome === "html");
+  const produto = raiz?.atributos.get("data-produto");
+  if (produto === undefined) {
+    return [];
+  }
+  if (!PRODUTOS.some(({ id }) => id === produto)) {
+    return [`data-produto fora de PRODUTOS: ${produto}`];
+  }
+  const lang = raiz.atributos.get("lang") ?? "";
+  const idioma = IDIOMA_DO_LANG[lang];
+  if (idioma === undefined) {
+    return [`rodapé: o lang "${lang}" do <html> não é de um idioma publicado`];
+  }
+  const rodape = trechoDoRodape(html);
+  if (rodape === undefined) {
+    return ["página com data-produto sem <footer>"];
+  }
+  const encontrados = lerTags(rodape)
+    .filter(({ nome }) => nome === "a")
+    .map(({ atributos }) => atributos.get("href") ?? "")
+    .filter(levaAProduto);
+  const esperados = outrosProdutos(produto, idioma).map(({ href }) => href);
+  if (encontrados.join(" ") !== esperados.join(" ")) {
+    return [
+      `rodapé leva a [${encontrados.join(", ")}]; o esperado de ${produto} em ${idioma} é [${esperados.join(", ")}]`,
+    ];
+  }
+  return [];
+};
+
+/**
+ * Confere um documento HTML contra as regras de "sem inline", de medição, de CSP, de âncoras, de destinos, de rodapé e de marcação de idioma.
  *
  * @param {string} html - documento HTML completo
  * @returns {string[]} um texto por problema encontrado; vazio se o documento está correto
@@ -351,6 +438,9 @@ export const verificarHtml = (html) => {
 
   // 3. Links e botões: âncoras com alvo e destinos externos sem repetição indevida.
   problemas.push(...conferirAncoras(tags), ...conferirDestinosDosBotoes(tags));
+
+  // Regra 9, o rodapé: vale também na 404, por isso vem antes do desvio da página `noindex`.
+  problemas.push(...conferirRodape(html, tags));
 
   // 4. Página fora dos buscadores (a 404): o contrário da marcação de idioma. Não pode ter versão
   // "oficial" nem marcação de compartilhamento, e o `hreflang` do seletor de idioma não conta.
