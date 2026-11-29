@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
-# Deploy dos dois sites na Cloudflare (Workers Static Assets), um job por site, depois do CI verde.
+# Deploy dos sites na Cloudflare (Workers Static Assets), um job por site, depois do CI verde.
 #
 # Por que `workflow_run` e não `push`: o deploy encadeia no `CI` sem repetir o portão. Se `qualidade`
 # ou `seguranca` falham, este workflow nem começa. A condição do job só deixa passar um run do `CI`
@@ -59,10 +59,10 @@ jobs:
     timeout-minutes: 30
     environment: producao
     strategy:
-      # A falha de um site não impede o deploy do outro.
+      # A falha de um site não impede o deploy dos outros.
       fail-fast: false
       matrix:
-        site: [webvigil, mailvigil]
+        site: [webvigil, mailvigil, tlsvigil]
     env:
       # O commit que o CI aprovou (no disparo manual, o da `main` em que o workflow foi disparado).
       COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
