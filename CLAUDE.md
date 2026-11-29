@@ -5,7 +5,7 @@
 Sites estáticos de apresentação de três ferramentas de código aberto: o
 [WebVigil](https://github.com/ryanvmorais/webvigil) (scanner de vulnerabilidades web), o
 [MailVigil](https://github.com/ryanvmorais/mailvigil) (analisador de relatórios DMARC) e o
-[TLSVigil](https://github.com/ryanvmorais/tlsvigil) (aviso de vencimento de certificado TLS e domínio). Astro,
+[TLSVigil](https://github.com/ryanvmorais/tlsvigil) (monitor de vencimento de certificado TLS e de domínio). Astro,
 TypeScript, um workspace pnpm. Cada site é publicado no próprio subdomínio (`webvigil.ryanmorais.com.br`,
 `mailvigil.ryanmorais.com.br` e `tlsvigil.ryanmorais.com.br`) e existe em português (`/`) e em inglês (`/en/`).
 
