@@ -58,7 +58,14 @@ O bloco tem uma cabeça (o selo "Aberta" no acento, a linha "issue no seu reposi
 o título da issue em Sora) e um corpo (a frase de abertura, a lista das entradas com o rótulo do estado em
 fonte de código e o host em `code`, e a nota final em texto de apoio). O rótulo `INVÁLIDO` usa `--bad` sobre
 `--bad-bg`; um rótulo de outro estado usa `--text` com borda. Os hosts não quebram no meio (`white-space:
-nowrap`). A legenda abaixo do bloco diz que é a issue que a ferramenta abriu, com o texto dela.
+nowrap`). A legenda abaixo do bloco diz que é a issue que a ferramenta abriria, com o título e o texto saídos da
+própria ferramenta (nada foi enviado ao GitHub).
+
+**Adendo (Etapa 2): os canais extras num quadro `Aviso`, abaixo da issue.** Telegram e e-mail ganham uma
+explicação curta (o que chega, quando chega e como ligar), no quadro `Aviso` do tema, com a etiqueta "Opcional" e
+um link para a seção de notificações do README no idioma da página. É a montagem que o WebVigil já usa abaixo da
+figura do relatório (grade com 24 px entre os blocos), sem desenho novo. O passo 3 continua curto e aponta para a
+seção. O calendário dos lembretes não entra, porque pode mudar numa versão menor (`docs/stability.md`).
 
 ### Rodapé
 
@@ -72,15 +79,15 @@ separar projetos de links legais deixa o rodapé mais claro e a diferença é de
 
 A página segue a ordem das outras duas, com a seção do aviso no lugar da do relatório:
 
-| Ordem | Bloco do tema      | `id`            | Conteúdo                                                              |
-| ----- | ------------------ | --------------- | --------------------------------------------------------------------- |
-| 1     | `Topo`             | `instalar`      | título, apoio, linha fina, botões e o comando `pipx install tlsvigil` |
-| 2     | `Terminal`         | —               | a saída real de `tlsvigil check` (ADR-3)                              |
-| 3     | `Secao` + `Passos` | `como-funciona` | os três passos do modelo (ADR-2)                                      |
-| 4     | `Secao` + `Issue`  | `aviso`         | a issue da mesma conferência do terminal (ADR-4)                      |
-| 5     | `Secao` + `Grupos` | `o-que-faz`     | o que ele confere e em que se pode confiar                            |
-| 6     | `Limites`          | —               | o que ele não confere, como limite factual (RF-03)                    |
-| 7     | `ChamadaFinal`     | —               | os botões finais                                                      |
+| Ordem | Bloco do tema      | `id`            | Conteúdo                                                               |
+| ----- | ------------------ | --------------- | ---------------------------------------------------------------------- |
+| 1     | `Topo`             | `instalar`      | título, apoio, linha fina, botões e o comando `pipx install tlsvigil`  |
+| 2     | `Terminal`         | —               | a saída real de `tlsvigil check` (ADR-3)                               |
+| 3     | `Secao` + `Passos` | `como-funciona` | os três passos do modelo (ADR-2)                                       |
+| 4     | `Secao` + `Issue`  | `aviso`         | a issue da mesma conferência do terminal (ADR-4) e o quadro dos canais |
+| 5     | `Secao` + `Grupos` | `o-que-faz`     | o que ele confere e em que se pode confiar                             |
+| 6     | `Limites`          | —               | o que ele não confere, como limite factual (RF-03)                     |
+| 7     | `ChamadaFinal`     | —               | os botões finais                                                       |
 
 O menu lista "Como funciona", "O aviso", "O que ele faz" e "Instalar" (em inglês, os rótulos aprovados na
 revisão do texto), na ordem da página.

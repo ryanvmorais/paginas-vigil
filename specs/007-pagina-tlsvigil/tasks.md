@@ -94,24 +94,53 @@ ar; o site fora do deploy; os textos; a publicação; a verificação final.
 
 ## Etapa 2 — Textos
 
-- [ ] Regra de termos proposta e aprovada no primeiro bloco: o que fica em inglês (issue, Action, workflow,
+- [x] Regra de termos proposta e aprovada no primeiro bloco: o que fica em inglês (issue, Action, workflow,
       os rótulos dos botões do GitHub), os estados no idioma da página como a ferramenta os emite, e um nome por
-      conceito, coerente com as outras duas páginas. — RF-07
-- [ ] Revisão em português, bloco a bloco, com o resultado registrado aqui; o mantenedor corrige e aprova cada
+      conceito, coerente com as outras duas páginas. — RF-07 — Resultado: ficam em inglês os termos do GitHub sem
+      tradução natural (issue, workflow, GitHub Actions, Action, commit, fork, token) e, em negrito, os botões que o
+      visitante precisa achar (**Use this template**, **Create a new repository**, **Watch** → **All Activity**); a
+      imitação da issue fala o idioma da página (o selo "Aberta"). Um nome por conceito: conferência (o trabalho da
+      ferramenta), execução (cada vez que o workflow roda), verificação (só a do certificado), aviso (o que chega ao
+      visitante), pede atenção (a condição), vencer e vencimento, host e domínio.
+- [x] Revisão em português, bloco a bloco, com o resultado registrado aqui; o mantenedor corrige e aprova cada
       bloco. — RF-03, RF-07, RF-09
-  - [ ] Bloco 1: título e descrição da página, topo e linha fina. — RF-07, RF-12
-  - [ ] Bloco 2: os três passos do modelo e o terminal. — RF-04, RF-07
-  - [ ] Bloco 3: a seção do aviso (título, abertura, cabeça do bloco e legenda). — RF-05, RF-07
-  - [ ] Bloco 4: "O que ele faz" (o que ele confere e em que se pode confiar), com os fatos de contexto do
-        `fatos.md`. — RF-02, RF-03, RF-07
-  - [ ] Bloco 5: limites (como limite factual, sem promessa), chamada final e rótulos dos botões e do menu. — RF-03, RF-07, RF-09, RNF-03
-- [ ] Revisão em inglês, depois do português aprovado: diz o mesmo, nada a mais e nada a menos, em inglês
-      natural; destino só em inglês avisado na página em português; o mantenedor aprova bloco a bloco. — RF-08
-- [ ] `apps/tlsvigil/src/textos.ts`: os textos aprovados; título até 60 caracteres e descrição até 160; a
-      paridade passa. — RF-07, RF-08, RF-12
-- [ ] `apps/tlsvigil/public/social-pt.png` e `social-en.png` refeitas com o título aprovado. — RF-10
-- [ ] Conferir as quebras de linha nos dois idiomas, de 360 a 1280 px: sem palavra solta nem corte feio. — RNF-02
-- [ ] Portão de qualidade. — RNF-01 — Resultado:
+  - [x] Bloco 1: título e descrição da página, topo e linha fina. — RF-07, RF-12 — Resultado: título da aba com
+        "vencimento"; o título do topo sem a leitura dupla ("antes que seus visitantes percebam"); o apoio diz o que
+        o visitante deixa de fazer ("sem servidor para manter e sem token para criar").
+  - [x] Bloco 2: os três passos do modelo e o terminal. — RF-04, RF-07 — Resultado: o passo 3 corrigido para
+        **Watch** → **All Activity** (a opção padrão não avisa da issue) e "público ou privado" no passo 1, os dois
+        acrescentados ao `fatos.md`; o terminal diz que os hosts de teste são feitos para falhar.
+  - [x] Bloco 3: a seção do aviso (título, abertura, cabeça do bloco e legenda). — RF-05, RF-07 — Resultado: a
+        legenda diz "abriria" (nada foi enviado ao GitHub); a abertura explica o `GITHUB_TOKEN` e que um host sem
+        resposta só vira aviso na segunda execução seguida; Telegram e e-mail ganharam o quadro `Aviso` abaixo da
+        issue (adendo no `design.md`), sem o calendário dos lembretes, que pode mudar numa versão menor.
+  - [x] Bloco 4: "O que ele faz" (o que ele confere e em que se pode confiar), com os fatos de contexto do
+        `fatos.md`. — RF-02, RF-03, RF-07 — Resultado: os fatos de contexto (o fim dos e-mails de vencimento do
+        Let's Encrypt e a validade de 47 dias) ficaram fora da página por decisão do mantenedor, para o texto não
+        envelhecer; a introdução diz o problema sem data. O segundo grupo virou "O que ele garante", o mesmo título
+        do MailVigil, com títulos de item no mesmo tom ("Só observa", "Seus segredos ficam protegidos",
+        "Atualizações sem surpresa").
+  - [x] Bloco 5: limites (como limite factual, sem promessa), chamada final e rótulos dos botões e do menu. — RF-03, RF-07, RF-09, RNF-03 — Resultado: cada limite dito pelo que significa (certificado revogado, servidores de
+        e-mail com STARTTLS, domínios cujo final não oferece RDAP) e "só alcança o que está aberto na internet"
+        restrito ao GitHub Actions; chamada final, botões e menu sem mudança.
+- [x] Revisão em inglês, depois do português aprovado: diz o mesmo, nada a mais e nada a menos, em inglês
+      natural; destino só em inglês avisado na página em português; o mantenedor aprova bloco a bloco. — RF-08 —
+      Resultado: aprovada nos cinco blocos; a revisão trouxe de volta ao português "fica fora dessa garantia".
+- [x] `apps/tlsvigil/src/textos.ts`: os textos aprovados; título até 60 caracteres e descrição até 160; a
+      paridade passa. — RF-07, RF-08, RF-12 — Resultado: títulos com 58 (pt) e 50 (en) caracteres, descrições com
+      142 e 154.
+- [x] `apps/tlsvigil/public/social-pt.png` e `social-en.png` refeitas com o título aprovado. — RF-10 —
+      Resultado: refeitas, e com elas as dos outros dois sites, num fundo claro comum (`#f8fafc`, o fundo claro dos
+      sites), escolhido num mockup entre três fundos: o escuro anterior apagava o ícone preto do WebVigil (1,1:1) e
+      deixava o violeta abaixo de 3:1; no claro, os quatro ícones previstos (preto, azul, violeta e verde) passam de
+      4,5:1.
+- [x] Conferir as quebras de linha nos dois idiomas, de 360 a 1280 px: sem palavra solta nem corte feio. — RNF-02
+      — Resultado: nos 20 casos (dois idiomas, claro e escuro, cinco larguras), nada estoura e o axe-core não acusa
+      violação. As palavras soltas dos títulos (topo e dois passos) saíram com espaço não separável, e "e-mail" usa
+      o hífen não separável; ligar três palavras no título do topo estourava a 360 px. Fica uma, de propósito:
+      "execução:" no corpo da issue a 360 px, que é o texto exato da ferramenta.
+- [x] Portão de qualidade. — RNF-01 — Resultado: verde (Prettier, ESLint, typecheck, 573 testes, os três builds
+      sem medição e o do TLSVigil com medição, `verificar-dist` sem problemas).
 
 ## Etapa 3 — Publicação
 
