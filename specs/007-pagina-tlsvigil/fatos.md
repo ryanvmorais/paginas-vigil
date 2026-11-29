@@ -59,14 +59,19 @@ está aqui como "confere"; uma afirmação nova volta a este arquivo antes de en
 
 ## Aviso e canais
 
-| Afirmação                                                                                                                                   | Resultado | Fonte                                                     |
-| ------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------- |
-| Uma issue só no repositório: aberta quando algo pede atenção, atualizada nas execuções seguintes e fechada quando tudo volta ao normal      | confere   | README, _What it checks_; texto da issue                  |
-| A issue usa o `GITHUB_TOKEN` que o workflow já tem; não pede token extra                                                                    | confere   | README; workflow do modelo (`issues: write`)              |
-| Telegram e e-mail (SMTP) são canais extras opcionais                                                                                        | confere   | README, _Notifications_                                   |
-| Lembretes a 14, 7, 3, 1 e 0 dias; um erro só vira aviso depois de duas execuções seguidas                                                   | confere   | README, _When a channel hears…_ (leitura; não exercitado) |
-| Tokens e senhas vêm do cofre de segredos do CI e nunca chegam a saída, log ou issue                                                         | confere   | README, _What you can rely on_                            |
-| Título da issue: "TLSVigil: 4 entries need attention" / "TLSVigil: 4 entradas precisam de atenção"; o corpo lista só as entradas em atenção | confere   | issue gerada pela 1.0.0                                   |
+| Afirmação                                                                                                                                   | Resultado | Fonte                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------- |
+| Uma issue só no repositório: aberta quando algo pede atenção, atualizada nas execuções seguintes e fechada quando tudo volta ao normal      | confere   | README, _What it checks_; texto da issue                              |
+| A issue usa o `GITHUB_TOKEN` que o workflow já tem; não pede token extra                                                                    | confere   | README; workflow do modelo (`issues: write`)                          |
+| Telegram e e-mail (SMTP) são canais extras opcionais                                                                                        | confere   | README, _Notifications_                                               |
+| Telegram: mensagem em texto puro para um chat, por um bot do usuário; e-mail: texto puro, com login no servidor SMTP dele                   | confere   | README.pt-BR, _Notificações_                                          |
+| Cada canal recebe no máximo uma mensagem por execução, só com novidade: aviso novo, mudança, lembrete e fim do aviso                        | confere   | README.pt-BR, _Quando um canal fica sabendo de um aviso_              |
+| Um canal liga com o nome dele em `channels` do `tlsvigil.toml` e os segredos no repositório                                                 | confere   | README.pt-BR, _Comece pelo modelo_ (passo 4) e _Segredos e endereços_ |
+| Um servidor SMTP sem STARTTLS, ou com certificado que falha na verificação, nunca recebe o usuário nem a senha                              | confere   | README.pt-BR, _Notificações_                                          |
+| Lembretes a 14, 7, 3, 1 e 0 dias; um erro só vira aviso depois de duas execuções seguidas                                                   | confere   | README, _When a channel hears…_ (leitura; não exercitado)             |
+| Tokens e senhas vêm do cofre de segredos do CI e nunca chegam a saída, log ou issue                                                         | confere   | README, _What you can rely on_                                        |
+| Tokens, senha, chat e endereços vêm de variáveis de ambiente (no Actions, dos segredos do repositório), nunca do arquivo                    | confere   | README.pt-BR, _Segredos e endereços_                                  |
+| Título da issue: "TLSVigil: 4 entries need attention" / "TLSVigil: 4 entradas precisam de atenção"; o corpo lista só as entradas em atenção | confere   | issue gerada pela 1.0.0                                               |
 
 ## Repositório-modelo e Action
 
@@ -75,6 +80,8 @@ está aqui como "confere"; uma afirmação nova volta a este arquivo antes de en
 | O repositório-modelo existe e é um modelo do GitHub                                                                                                                               | confere   | página do repositório-modelo                        |
 | Passos do modelo: **Use this template** → **Create a new repository**; editar o `tlsvigil.toml` e fazer commit na `main`; **Watch** para receber a issue; canais extras opcionais | confere   | README, _Start from the template_; README do modelo |
 | O repositório deve ser criado pelo modelo, não como fork (um fork começa com o agendamento desligado)                                                                             | confere   | README do modelo                                    |
+| O repositório criado pelo modelo pode ser público ou privado                                                                                                                      | confere   | README.pt-BR, _Comece pelo modelo_                  |
+| Para receber a issue, o **Watch** é **All Activity**: a issue é aberta por `github-actions[bot]`, e o GitHub só notifica quem acompanha o repositório                             | confere   | README.pt-BR, _Comece pelo modelo_                  |
 | O workflow do modelo roda uma vez por dia, à mão e a cada push que muda o `tlsvigil.toml`                                                                                         | confere   | workflow do modelo                                  |
 | Roda nos minutos do GitHub Actions do próprio repositório, sem servidor                                                                                                           | confere   | README, abertura                                    |
 | A Action está no GitHub Marketplace com o nome "TLSVigil"                                                                                                                         | confere   | página da listagem                                  |

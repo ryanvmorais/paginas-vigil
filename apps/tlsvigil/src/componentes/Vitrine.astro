@@ -9,6 +9,7 @@
  * textos vêm de `textos.ts`, a saída do terminal de `terminais.ts` e a issue de `issue.ts`. As duas
  * páginas (`/` e `/en/`) só diferem no idioma que passam para cá.
  */
+import Aviso from "@paginas-vigil/tema/componentes/Aviso.astro";
 import Botao from "@paginas-vigil/tema/componentes/Botao.astro";
 import Cabecalho from "@paginas-vigil/tema/componentes/Cabecalho.astro";
 import ChamadaFinal from "@paginas-vigil/tema/componentes/ChamadaFinal.astro";
@@ -43,6 +44,8 @@ const MODELO = "https://github.com/ryanvmorais/tlsvigil-template";
 const MARKETPLACE = "https://github.com/marketplace/actions/tlsvigil";
 // O README em português leva ao `README.pt-BR.md`; o de inglês, ao `README.md` (raiz do repositório).
 const leiame = idioma === "pt" ? `${REPOSITORIO}/blob/main/README.pt-BR.md` : REPOSITORIO;
+// A seção de notificações do README no idioma da página, para o quadro dos canais do aviso.
+const ancoraCanais = idioma === "pt" ? "#notificações" : "#notifications";
 
 // O link do Marketplace entra no texto do primeiro passo, que vai por `set:html`: o rótulo é texto nosso.
 const linkMarketplace = `<a href="${MARKETPLACE}" target="_blank" rel="noopener">${t.como.marketplace}</a>`;
@@ -102,12 +105,21 @@ const grupos = Object.values(t.faz.grupos).map((grupo) => ({
     </Secao>
 
     <Secao id="aviso" titulo={t.aviso.titulo} lead={t.aviso.lead}>
-      <IssueDoAviso
-        issue={issue[idioma]}
-        selo={t.aviso.selo}
-        origem={t.aviso.origem}
-        legenda={t.aviso.legenda}
-      />
+      <div class="aviso">
+        <IssueDoAviso
+          issue={issue[idioma]}
+          selo={t.aviso.selo}
+          origem={t.aviso.origem}
+          legenda={t.aviso.legenda}
+        />
+        <Aviso
+          rotulo={t.aviso.canais.rotulo}
+          titulo={t.aviso.canais.titulo}
+          link={{ href: `${leiame}${ancoraCanais}`, rotulo: t.aviso.canais.link }}
+        >
+          <Fragment set:html={t.aviso.canais.texto} />
+        </Aviso>
+      </div>
     </Secao>
 
     <Secao id="o-que-faz" titulo={t.faz.titulo}>
@@ -134,5 +146,11 @@ const grupos = Object.values(t.faz.grupos).map((grupo) => ({
   /* O terminal fica logo abaixo do topo, com um respiro curto antes da primeira seção. */
   .terminal {
     padding-bottom: 8px;
+  }
+
+  /* A issue e o quadro dos canais, com o mesmo respiro da figura e do quadro do WebVigil. */
+  .aviso {
+    display: grid;
+    gap: 24px;
   }
 </style>
