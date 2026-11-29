@@ -32,6 +32,8 @@ const ROTULOS_DE_FALHA = new Set(["INVÁLIDO", "INVALID"]);
     <div class="cabeca">
       <p class="linha">
         <span class="selo">{selo}</span>
+        {/* O build tira o espaço entre as tags; sem este e sem o fluxo de texto do CSS, o leitor de tela
+            lê "Abertaissue". */}{" "}
         <span class="origem">{origem}</span>
       </p>
       <p class="titulo">{issue.titulo}</p>
@@ -74,14 +76,23 @@ const ROTULOS_DE_FALHA = new Set(["INVÁLIDO", "INVALID"]);
     border-bottom: 1px solid var(--border);
   }
 
+  /* Fluxo de texto, não flex: num flex o espaço entre o selo e a origem some do desenho, e o leitor de tela,
+     que lê o texto do desenho, juntava os dois ("Abertaissue"). Como blocos em linha, a origem que não
+     cabe ao lado do selo desce inteira, como no flex, e a margem negativa desfaz a de fora dos blocos (entre
+     as linhas fica 6 px, como o gap). */
   .linha {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 10px;
+    margin: -3px 0;
+  }
+
+  .selo,
+  .origem {
+    display: inline-block;
+    margin-block: 3px;
+    vertical-align: middle;
   }
 
   .selo {
+    margin-inline-end: 6px;
     padding: 2px 10px;
     border-radius: 999px;
     background: var(--acc);
