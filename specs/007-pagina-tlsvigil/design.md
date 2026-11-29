@@ -1,6 +1,6 @@
 ---
 feature: Página do TLSVigil — site novo, em português e em inglês, com marca, hospedagem e publicação
-status: em andamento
+status: concluído
 date: 2026-11-28
 related: [002-tema, 003-medicao, 004-pagina-webvigil, 005-pagina-mailvigil, 006-hospedagem]
 origin: conception
@@ -156,7 +156,8 @@ Recebe `produto` no lugar de `outroProduto` e escreve um `<a>` por item de `outr
 Recebe a issue de `issue.ts` e o idioma. Marcação: um `<figure>` com um `<div>` de cabeça (o selo, a linha de
 origem e o título como `<p>` em destaque, não como cabeçalho, para não entrar no esquema de títulos da página)
 e um corpo com `<p>`, `<ul>` e a nota; a legenda é o `<figcaption>`. O estilo usa só os tokens do tema e a
-escala `--fs-*`; nenhum `style=`.
+escala `--fs-*`; nenhum `style=`. A linha do selo fica em fluxo de texto (blocos em linha), não em flex: num
+flex o espaço entre o selo e a origem some do desenho, e o leitor de tela lia as duas como uma palavra só.
 
 ### `issue.ts`
 
