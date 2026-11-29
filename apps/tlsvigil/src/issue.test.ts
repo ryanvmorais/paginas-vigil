@@ -4,7 +4,10 @@
  * O terminal e a issue vêm da mesma conferência (ADR-3 e ADR-4 da spec 007). Se um dos dois for refeito
  * sem o outro, a página mostraria hosts ou estados diferentes nos dois blocos; este teste lê as linhas do
  * terminal e confere que a issue lista exatamente as que pedem atenção, na mesma ordem e com as mesmas
- * palavras, e que o título e o resumo do terminal dão o mesmo número.
+ * palavras, e que o título e o resumo do terminal dão o mesmo número. O texto do terminal é lido pelo DOM do
+ * happy-dom, como o navegador o mostra (tags fora, entidades decodificadas), e não por um `replace` de tags.
+ *
+ * @vitest-environment happy-dom
  */
 
 import { IDIOMAS } from "@paginas-vigil/tema/idiomas";
@@ -16,9 +19,12 @@ import { saidaTerminal } from "./terminais";
 /** O rótulo do estado em que nada pede atenção, igual nos dois idiomas. */
 const ROTULO_OK = "OK";
 
-/** As linhas do terminal sem as tags de cor, até a linha em branco que separa o resumo. */
+/** As linhas do terminal como o visitante as lê, até a linha em branco que separa o resumo. */
 const linhasDoTerminal = (saida: string) => {
-  const texto = saida.replace(/<[^>]+>/g, "");
+  // Um `<template>` interpreta o HTML sem executar nada nem carregar recurso.
+  const modelo = document.createElement("template");
+  modelo.innerHTML = saida;
+  const texto = modelo.content.textContent ?? "";
   const [itens = "", resto = ""] = texto.split("\n\n");
   return { itens: itens.split("\n"), resumo: resto.split("\n")[0] ?? "" };
 };
