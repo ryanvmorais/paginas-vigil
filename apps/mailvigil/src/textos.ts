@@ -125,7 +125,7 @@ const pt = {
   },
   final: {
     titulo: "Código aberto, licença Apache-2.0.",
-    texto: "Leia o código, rode na sua máquina e abra uma issue se encontrar um erro.",
+    texto: "Gratuito para usar, estudar e modificar, inclusive em projetos comerciais.",
     docs: "Ler a documentação",
   },
 } satisfies Dicionario;
@@ -240,7 +240,7 @@ const en: TextosPagina = {
   },
   final: {
     titulo: "Open source, Apache-2.0 license.",
-    texto: "Read the code, run it on your machine and open an issue if you find a bug.",
+    texto: "Free to use, study and modify, including in commercial projects.",
     docs: "Read the docs",
   },
 };
