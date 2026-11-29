@@ -1,6 +1,6 @@
 ---
 feature: Página do TLSVigil — site novo, em português e em inglês, com marca, hospedagem e publicação
-status: aprovado
+status: em andamento
 date: 2026-11-28
 related: [002-tema, 003-medicao, 004-pagina-webvigil, 005-pagina-mailvigil, 006-hospedagem]
 origin: conception
@@ -272,3 +272,21 @@ ganha os limites de produção) na etapa da publicação, depois do texto aprova
 - **`workflow-deploy.test.ts` e `lighthouse-producao.test.ts`:** a matriz do deploy e os limites de produção
   ganham o site na etapa da publicação, e o teste confere que a matriz bate com `PRODUTOS`.
 - Nenhum teste fala com a rede: a conferência real da ferramenta é manual e fica no `fatos.md`.
+
+## Desvios
+
+1. **RF-04, ADR-2:** o exemplo de `tlsvigil check` sem arquivo de configuração, que o RF-04 pede na instalação,
+   entrou como um item de "O que ele confere" ("Também no terminal"), com `--host` e `--domain` em `code` no
+   texto: o bloco do topo é feito para um comando de uma linha, e o comando completo passaria da largura do
+   celular. O lugar do item é revisto com o texto, no bloco 4 da Etapa 2.
+2. **RF-10:** a imagem social de rascunho recorta o terminal nas colunas do rótulo e do host, mais o resumo: o
+   detalhe de cada linha não cabe na largura do terminal da imagem. O ladrilho do logo usa o acento do site
+   (violeta), como o do MailVigil usa o dele. A imagem é refeita na Etapa 2.
+3. **RF-15:** no formulário de bug, a opção "Os dois" virou "Mais de um", que continua certa com três sites.
+
+## Notas de implementação
+
+- **Etapa 1:** o site constrói e passa no `verificar-dist` com e sem medição, inclusive a regra 9 (o rodapé dele
+  lista o WebVigil e o MailVigil). O `Issue.astro` decide a cor do rótulo pelo texto (`INVÁLIDO` e `INVALID` levam
+  `--bad`), sem campo novo no modelo da issue. O logo tem 30 x 33 px no cabeçalho, porque o cadeado é mais alto
+  que largo. O terminal mostra a saída real sem recorte e cabe inteiro a 1280 px; abaixo disso, rola para o lado.

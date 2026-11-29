@@ -1,6 +1,6 @@
 ---
 feature: Página do TLSVigil — site novo, em português e em inglês, com marca, hospedagem e publicação
-status: aprovado
+status: em andamento
 date: 2026-11-28
 related: [002-tema, 003-medicao, 004-pagina-webvigil, 005-pagina-mailvigil, 006-hospedagem]
 origin: conception
@@ -123,6 +123,66 @@ está aqui como "confere"; uma afirmação nova volta a este arquivo antes de en
   a repetição deu `INVÁLIDO`. O exemplo usa só execuções completas.
 - **Plural da saída:** com um nome só, a ferramenta imprime "1 verificado: 0 precisam de atenção." É a saída
   real; se a página mostrar um nome só, mostra assim.
+
+## Conferência do exemplo (ADR-3)
+
+A conferência que a página mostra, feita em 2026-11-28 com a 1.0.0 do PyPI, de forma efêmera, e os limites
+padrão, sobre um `tlsvigil.toml` com os certificados de `example.com`, `expired.badssl.com` e
+`wrong.host.badssl.com` e o domínio `example.com`. Os dois idiomas saem do mesmo resultado: o texto do terminal
+vem da função da ferramenta que escreve a saída, e o título e o corpo da issue, das funções que montam a issue,
+aplicadas a esse resultado; nada foi enviado ao GitHub. Duas execuções anteriores deram `ERRO` (tempo esgotado e
+handshake interrompido) num host de teste e não foram usadas. A saída de `tlsvigil check` foi conferida à parte,
+com o código de saída 1.
+
+Terminal (`tlsvigil check --lang pt-BR`; em inglês, `tlsvigil check`):
+
+```text
+OK            example.com:443            certificado vence em 85 dias (2027-02-22)
+INVÁLIDO      expired.badssl.com:443     certificado não passou na verificação: vencido
+INVÁLIDO      wrong.host.badssl.com:443  certificado não passou na verificação: o certificado não é deste host
+OK            example.com                domínio vence em 257 dias (2027-08-13)
+
+4 verificados: 2 precisam de atenção.
+```
+
+```text
+OK        example.com:443            certificate expires in 85 days (2027-02-22)
+INVALID   expired.badssl.com:443     certificate failed verification: expired
+INVALID   wrong.host.badssl.com:443  certificate failed verification: the certificate is not for this host
+OK        example.com                domain expires in 257 days (2027-08-13)
+
+4 checked: 2 need attention.
+```
+
+Issue, em português e em inglês (o marcador `<!-- tlsvigil -->` da primeira linha do corpo não aparece no
+GitHub):
+
+```markdown
+TLSVigil: 2 entradas precisam de atenção
+
+O TLSVigil encontrou estas entradas que precisam de atenção na última execução:
+
+- INVÁLIDO `expired.badssl.com:443`, certificado não passou na verificação: vencido
+- INVÁLIDO `wrong.host.badssl.com:443`, certificado não passou na verificação: o certificado não é deste host
+
+O TLSVigil reescreve esta issue a cada execução e a fecha quando nada precisa de atenção. Fechá-la à mão
+interrompe as atualizações até que algo mude.
+```
+
+```markdown
+TLSVigil: 2 entries need attention
+
+TLSVigil found these entries in need of attention on its last run:
+
+- INVALID `expired.badssl.com:443`, certificate failed verification: expired
+- INVALID `wrong.host.badssl.com:443`, certificate failed verification: the certificate is not for this host
+
+TLSVigil rewrites this issue on every run and closes it when nothing needs attention. Closing it by hand stops
+the updates until something changes.
+```
+
+Uma entrada em `ERRO` não entra na issue da primeira execução: a ferramenta só a conta como aviso depois de duas
+execuções seguidas, como diz a seção "Aviso e canais".
 
 ## Destinos externos
 
