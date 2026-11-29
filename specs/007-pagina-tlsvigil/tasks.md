@@ -22,26 +22,30 @@ ar; o site fora do deploy; os textos; a publicação; a verificação final.
 
 ## Etapa 0 — Tema para três produtos
 
-- [ ] `packages/tema/src/produtos.ts` e `produtos.test.ts`: `PRODUTOS` (identificador, nome e endereço dos três
+- [x] `packages/tema/src/produtos.ts` e `produtos.test.ts`: `PRODUTOS` (identificador, nome e endereço dos três
       sites, nesta ordem) e `outrosProdutos(produto, idioma)`, com o caminho do idioma pelo `caminhoNoIdioma`;
       teste da ordem, da exclusão do próprio (vista falhando sem o filtro) e dos dois idiomas. — RF-11, ADR-1
-- [ ] `test/`: um teste confere que o endereço de cada item de `PRODUTOS` é o `site` do `astro.config.mjs` do app
+- [x] `test/`: um teste confere que o endereço de cada item de `PRODUTOS` é o `site` do `astro.config.mjs` do app
       de mesmo nome (o do TLSVigil entra na Etapa 1). — RF-11, ADR-1
-- [ ] `packages/tema/src/layouts/Pagina.astro`: o tipo de `produto` passa a ser o `Produto` de `produtos.ts`. —
+- [x] `packages/tema/src/layouts/Pagina.astro`: o tipo de `produto` passa a ser o `Produto` de `produtos.ts`. —
       RF-01, ADR-1
-- [ ] `packages/tema/src/estilos/tokens.css`: `--acc-tls`, `--on-acc-tls` e `--link-tls` nos dois esquemas, com os
+- [x] `packages/tema/src/estilos/tokens.css`: `--acc-tls`, `--on-acc-tls` e `--link-tls` nos dois esquemas, com os
       valores do design, e o bloco `:root[data-produto="tlsvigil"]`; o comentário da seção 3 passa a falar dos
       três produtos. — RF-10
-- [ ] `packages/tema/src/componentes/Rodape.astro`: recebe `produto` no lugar de `outroProduto` e escreve um link
+- [x] `packages/tema/src/componentes/Rodape.astro`: recebe `produto` no lugar de `outroProduto` e escreve um link
       por item de `outrosProdutos`, antes do `slot`. — RF-11
-- [ ] `apps/webvigil` e `apps/mailvigil`, `Vitrine.astro` e `Erro404.astro` (onde chamam o rodapé): passam
+- [x] `apps/webvigil` e `apps/mailvigil`, `Vitrine.astro` e `Erro404.astro` (onde chamam o rodapé): passam
       `produto`; a constante `OUTRO_PRODUTO` sai. — RF-11, RNF-05
-- [ ] Teste do rodapé no HTML gerado: em cada site, o rodapé tem os links dos outros produtos de `PRODUTOS` e não
+- [x] Teste do rodapé no HTML gerado: em cada site, o rodapé tem os links dos outros produtos de `PRODUTOS` e não
       o do próprio, nas duas versões de idioma; vista falhando com a lista trocada. — RF-11
-- [ ] Conferir em Chrome, a 360, 390 e 1280 px, claro e escuro, nos dois idiomas, com e sem medição, as páginas
+- [x] Conferir em Chrome, a 360, 390 e 1280 px, claro e escuro, nos dois idiomas, com e sem medição, as páginas
       do WebVigil e do MailVigil: só o rodapé mudou, e ele não quebra nem estoura; o link do TLSVigil aponta para o
       endereço do site (que ainda não está no ar). — RF-11, RNF-02, RNF-05
-- [ ] Portão de qualidade e `verificar-dist` nos dois sites, com e sem medição. — RNF-01 — Resultado:
+- [x] Portão de qualidade e `verificar-dist` nos dois sites, com e sem medição. — RNF-01 — Resultado: verde
+      (Prettier, ESLint, typecheck, 546 testes, os dois builds com e sem medição). O teste do rodapé no HTML é a
+      regra 9 do `verificar-dist`. No Chrome, de 360 a 1280 px, claro e escuro, nos dois idiomas e na 404: só o
+      rodapé mudou, nada estoura e os links têm 44 px; em português, perto de 390 px, o rodapé passa de duas para
+      três linhas, por decisão de projeto (ver "Rodapé" no design).
 
 ## Etapa 1 — O site, fora do deploy
 

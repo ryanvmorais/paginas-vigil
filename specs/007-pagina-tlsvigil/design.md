@@ -63,7 +63,10 @@ nowrap`). A legenda abaixo do bloco diz que é a issue que a ferramenta abriu, c
 ### Rodapé
 
 **Decisão: cada site lista os outros dois, na ordem WebVigil, MailVigil, TLSVigil, sem o próprio.** O resto do
-rodapé fica como está. É a mudança mínima do tema, sem alternativa.
+rodapé fica como está. É a mudança mínima do tema, sem alternativa. Com o link a mais, o rodapé em português, perto
+de 390 px, passa de duas para três linhas (projetos, links legais e idioma), o arranjo que a 360 px já tinha; do
+tablet ao desktop continua numa linha. Decisão de projeto (2026-11-28): fica assim, sem encurtar os rótulos, porque
+separar projetos de links legais deixa o rodapé mais claro e a diferença é de 50 px no fim da página.
 
 ## Estrutura
 
@@ -131,7 +134,10 @@ export function outrosProdutos(produto: Produto, idioma: Idioma): { nome: string
 ```
 
 O endereço de cada produto é o mesmo valor do `site` do `astro.config.mjs` dele; um teste confere que os dois
-batem, para o endereço não divergir entre o rodapé e o build.
+batem, para o endereço não divergir entre o rodapé e o build. Os `import` de `produtos.ts` levam a extensão `.ts`
+(`allowImportingTsExtensions` no `tsconfig.base.json`): a regra 9 do `verificar-dist`, que confere o rodapé no HTML
+gerado, carrega a lista direto no Node, sem bundler, e o Node só resolve um caminho relativo com a extensão. A
+outra saída, repetir a lista num `.mjs`, desfaria a lista única do ADR-1.
 
 ### `Rodape.astro`
 
