@@ -1,0 +1,160 @@
+---
+/**
+ * @file A issue que o TLSVigil abre no repositório, escrita como texto da página (ADR-4 da spec 007).
+ *
+ * Mostra o título e o corpo exatos da issue de `issue.ts`, no lugar da captura do relatório das outras
+ * páginas: segue o tema claro e escuro sozinho, chega ao leitor de tela como texto e não pesa imagem. A
+ * cabeça (o selo, a linha de origem e o título) imita o que o GitHub mostra sem copiar a aparência dele; o
+ * título é um `<p>` em destaque, não um cabeçalho, para não entrar no esquema de títulos da página. Os
+ * hosts não quebram no meio. Só tokens do tema e a escala `--fs-*`; nenhum `style=`.
+ */
+import type { Issue } from "../issue";
+
+export interface Props {
+  issue: Issue;
+  /** O estado da issue, no selo: "Aberta", "Open". */
+  selo: string;
+  /** A linha sob o selo: onde a issue fica e quem a abriu. */
+  origem: string;
+  /** A legenda abaixo do bloco: o que ele mostra. */
+  legenda: string;
+}
+
+const { issue, selo, origem, legenda } = Astro.props;
+
+// Os rótulos de certificado inválido nos dois idiomas da ferramenta levam a cor de falha; um rótulo de
+// outro estado fica no texto com borda (ver "A seção do aviso" no design da spec 007).
+const ROTULOS_DE_FALHA = new Set(["INVÁLIDO", "INVALID"]);
+---
+
+<figure class="figura">
+  <div class="issue">
+    <div class="cabeca">
+      <p class="linha">
+        <span class="selo">{selo}</span>
+        <span class="origem">{origem}</span>
+      </p>
+      <p class="titulo">{issue.titulo}</p>
+    </div>
+    <div class="corpo">
+      <p>{issue.abertura}</p>
+      <ul>
+        {issue.entradas.map((entrada) => (
+          <li>
+            <span class:list={["rotulo", { falha: ROTULOS_DE_FALHA.has(entrada.rotulo) }]}>
+              {entrada.rotulo}
+            </span>{" "}
+            <code>{entrada.host}</code>, {entrada.texto}
+          </li>
+        ))}
+      </ul>
+      <p class="nota">{issue.nota}</p>
+    </div>
+  </div>
+  <figcaption>{legenda}</figcaption>
+</figure>
+
+<style>
+  .figura {
+    display: grid;
+    gap: 10px;
+  }
+
+  .issue {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+  }
+
+  .cabeca {
+    display: grid;
+    gap: 10px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+
+  .selo {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--acc);
+    color: var(--on-acc);
+    font-size: var(--fs-codigo);
+    font-weight: 600;
+  }
+
+  .origem {
+    color: var(--text-3);
+    font-size: var(--fs-codigo);
+  }
+
+  .titulo {
+    font-family: var(--font-title);
+    font-size: var(--fs-abertura);
+    font-weight: 700;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .corpo {
+    display: grid;
+    gap: 12px;
+    padding: 16px 20px 20px;
+    font-size: var(--fs-corpo);
+  }
+
+  ul {
+    display: grid;
+    gap: 10px;
+    padding-left: 20px;
+    list-style: disc;
+  }
+
+  li {
+    text-wrap: pretty;
+  }
+
+  .rotulo {
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--font-code);
+    font-size: var(--fs-codigo);
+    font-weight: 700;
+  }
+
+  .rotulo.falha {
+    border-color: transparent;
+    background: var(--bad-bg);
+    color: var(--bad);
+  }
+
+  code {
+    padding: 1px 5px;
+    border-radius: 6px;
+    background: var(--code);
+    font-family: var(--font-code);
+    font-size: var(--fs-codigo);
+    white-space: nowrap;
+  }
+
+  .nota {
+    color: var(--text-3);
+    font-size: var(--fs-codigo);
+    text-wrap: pretty;
+  }
+
+  figcaption {
+    color: var(--text-3);
+    font-size: var(--fs-codigo);
+    text-wrap: pretty;
+  }
+</style>
