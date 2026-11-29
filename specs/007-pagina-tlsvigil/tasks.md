@@ -144,14 +144,15 @@ ar; o site fora do deploy; os textos; a publicação; a verificação final.
 
 ## Etapa 3 — Publicação
 
-- [ ] `.github/workflows/deploy.yml`: o TLSVigil na matriz; `test/workflow-deploy.test.ts` confere que a matriz
+- [x] `.github/workflows/deploy.yml`: o TLSVigil na matriz; `test/workflow-deploy.test.ts` confere que a matriz
       bate com `PRODUTOS`, vista falhando sem o site. — RF-13, ADR-6
-- [ ] `.github/lighthouse/producao-tlsvigil-mobile.json` e `-desktop.json`, com as duas páginas do domínio, e
+- [x] `.github/lighthouse/producao-tlsvigil-mobile.json` e `-desktop.json`, com as duas páginas do domínio, e
       `test/lighthouse-producao.test.ts` com o site novo. — RF-13, RNF-02
 - [ ] Depois do merge, o deploy do TLSVigil verde: o domínio próprio criado, a conferência no ar (corpo,
       cabeçalhos, 404, `robots.txt`, `sitemap.xml`, `security.txt`) e o Lighthouse de produção aprovados; o
       endereço `workers.dev` não responde. — RF-13
-- [ ] Portão de qualidade. — RNF-01 — Resultado:
+- [x] Portão de qualidade. — RNF-01 — Resultado: verde (Prettier, ESLint, typecheck, 588 testes, build
+      dos três sites).
 
 ## Etapa 4 — Verificação final e fechamento
 

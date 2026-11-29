@@ -13,9 +13,12 @@ import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { PRODUTOS } from "../packages/tema/src/produtos";
 import { medicaoValida } from "../scripts/csp.mjs";
 
 const RAIZ = resolve(__dirname, "..");
+/** Os sites, na ordem de `PRODUTOS`: a matriz do deploy publica cada um deles. */
+const SITES = PRODUTOS.map((produto) => produto.id);
 const lerTexto = (caminho: string) => readFileSync(resolve(RAIZ, caminho), "utf8");
 
 const DEPLOY = lerTexto(".github/workflows/deploy.yml");
@@ -134,9 +137,14 @@ describe("deploy.yml: execução", () => {
     expect(SEM_COMENTARIOS).toMatch(/^ {4}timeout-minutes: \d+$/m);
   });
 
-  it("publica um site por job, e a falha de um não cancela o outro", () => {
+  it("publica um site por job, e a falha de um não cancela os outros", () => {
     expect(SEM_COMENTARIOS).toMatch(/fail-fast: false/);
-    expect(SEM_COMENTARIOS).toMatch(/site: \[webvigil, mailvigil\]/);
+  });
+
+  // Um produto de `PRODUTOS` fora da matriz ficaria no rodapé dos outros sites sem nunca ir ao ar.
+  it("a matriz publica cada produto de PRODUTOS, na mesma ordem", () => {
+    const matriz = /^ {8}site: \[(.*)\]$/m.exec(SEM_COMENTARIOS)?.[1];
+    expect(matriz?.split(", ")).toEqual(SITES);
   });
 
   it("usa um grupo de concorrência só e não cancela o deploy em andamento", () => {
@@ -196,7 +204,7 @@ describe("deploy.yml: execução", () => {
 
   it("não repete o endereço de nenhum site: ele vem do wrangler.json de cada app", () => {
     expect(SEM_COMENTARIOS).not.toContain("ryanmorais.com.br");
-    for (const site of ["webvigil", "mailvigil"]) {
+    for (const site of SITES) {
       expect(existsSync(resolve(RAIZ, `apps/${site}/wrangler.json`))).toBe(true);
       expect(existsSync(resolve(RAIZ, `apps/${site}/astro.config.mjs`))).toBe(true);
       expect(existsSync(resolve(RAIZ, `.github/lighthouse/producao-${site}-mobile.json`))).toBe(

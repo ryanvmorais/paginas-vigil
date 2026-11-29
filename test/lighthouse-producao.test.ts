@@ -2,7 +2,7 @@
  * @file Teste dos limites do Lighthouse de produção (spec 006, ADR-2 e ADR-8).
  *
  * O Lighthouse de produção mede o endereço real de cada site, depois do deploy, com os mesmos limites do
- * que mede o build antes dele. Este teste garante que os dois pares de arquivos não divergem (um limite
+ * que mede o build antes dele. Este teste garante que cada par de arquivos não diverge (um limite
  * afrouxado só num deles passaria despercebido), que as URLs medidas são as duas páginas do `site` do
  * `astro.config.mjs` e que o Lighthouse de origem lista só as páginas indexáveis (as 404 têm `noindex` de
  * propósito, e isso reprovaria a auditoria `is-crawlable`).
@@ -13,8 +13,11 @@ import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { PRODUTOS } from "../packages/tema/src/produtos";
+
 const RAIZ = resolve(__dirname, "..");
-const SITES = ["webvigil", "mailvigil"] as const;
+/** Os sites, na ordem de `PRODUTOS`: cada um tem os limites de produção nos dois formatos. */
+const SITES = PRODUTOS.map((produto) => produto.id);
 const MODOS = ["mobile", "desktop"] as const;
 const COMBINACOES = SITES.flatMap((site) => MODOS.map((modo) => [site, modo] as const));
 
