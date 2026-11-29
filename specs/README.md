@@ -49,6 +49,7 @@ Os sites não têm versão numerada: cada merge na `main` com o CI verde é uma 
 | [`004-pagina-webvigil`](004-pagina-webvigil/)   | revisão completa da página do WebVigil: fatos, textos, imagens, links, botões, estrutura e escala tipográfica, em português e em inglês                                                                         | —       | concluído |
 | [`005-pagina-mailvigil`](005-pagina-mailvigil/) | revisão completa da página do MailVigil: fatos conferidos na ferramenta, passos que rodam em ordem, saída e capturas regeradas, textos aprovados, em português e em inglês                                      | —       | concluído |
 | [`006-hospedagem`](006-hospedagem/)             | os dois sites no ar, cada um no seu subdomínio: Workers Static Assets, cabeçalhos de segurança com a CSP do build, 404, `robots.txt`, `sitemap.xml`, deploy pelo GitHub Actions e conferência do que está no ar | —       | concluído |
+| [`007-pagina-tlsvigil`](007-pagina-tlsvigil/)   | o site do TLSVigil, em português e em inglês: o tema para três produtos (acento e rodapé), a página com a issue de aviso, a marca, a publicação no próprio subdomínio e a documentação do repositório           | —       | aprovado  |
 
 ## Notas de manutenção
 
