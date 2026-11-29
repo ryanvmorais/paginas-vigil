@@ -21,7 +21,7 @@ export type TextosPagina = typeof pt;
 
 const pt = {
   meta: {
-    titulo: "TLSVigil: aviso de vencimento de certificado TLS e domínio",
+    titulo: "TLSVigil: monitor de vencimento de certificado TLS e domínio",
     descricao:
       "Confere todo dia, no GitHub Actions do seu repositório, quando vence cada certificado TLS e domínio, e abre uma issue quando algo pede atenção.",
     imagemAlt:
@@ -153,7 +153,7 @@ const pt = {
 
 const en: TextosPagina = {
   meta: {
-    titulo: "TLSVigil: TLS certificate and domain expiry alerts",
+    titulo: "TLSVigil: TLS certificate and domain expiry monitor",
     descricao:
       "Every day, in your repository's GitHub Actions, it checks when each TLS certificate and domain expires, and opens an issue when something needs attention.",
     imagemAlt:
