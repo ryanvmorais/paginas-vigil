@@ -10,6 +10,9 @@
  * @vitest-environment happy-dom
  */
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { IDIOMAS } from "@paginas-vigil/tema/idiomas";
 import { describe, expect, it } from "vitest";
 
@@ -57,5 +60,35 @@ describe.each(IDIOMAS)("issue e terminal em %s", (idioma) => {
     expect(numeros(daIssue.titulo)).toEqual([total]);
     // O resumo diz quantos foram verificados e quantos pedem atenção: "4 verificados: 2 precisam…".
     expect(numeros(resumo)).toEqual([itens.length, total]);
+  });
+});
+
+describe("cabeça da issue no Issue.astro", () => {
+  // O build do Astro tira o espaço entre duas tags em linhas separadas, e sem ele o leitor de tela lê o
+  // selo e a origem como uma palavra só ("Abertaissue no seu repositório"). O espaço explícito entre as
+  // duas `<span>` é o que separa as palavras.
+  it("separa o selo da origem com um espaço no texto", () => {
+    const componente = readFileSync(
+      join(import.meta.dirname, "componentes", "Issue.astro"),
+      "utf8",
+    );
+    // Entre as duas `<span>` pode haver um comentário JSX antes do espaço.
+    expect(componente).toMatch(
+      /\{selo\}<\/span>\s*(\{\/\*[\s\S]*?\*\/\}\s*)?\{" "\}\s*<span class="origem">/,
+    );
+  });
+
+  // Num contêiner flex, o espaço entre dois itens some do desenho, e o Chrome monta o texto do leitor de
+  // tela a partir do desenho: com o espaço no HTML, o NVDA ainda lia "Openissue".
+  it("mantém a linha do selo em fluxo de texto, não em flex nem grid", () => {
+    const componente = readFileSync(
+      join(import.meta.dirname, "componentes", "Issue.astro"),
+      "utf8",
+    );
+    const regra = componente
+      .slice(componente.indexOf("<style>"))
+      .match(/\n\s*\.linha\s*\{([^}]*)\}/);
+    expect(regra, "a regra .linha do <style> do Issue.astro").not.toBeNull();
+    expect(regra?.[1]).not.toMatch(/display\s*:\s*(inline-)?(flex|grid)/);
   });
 });

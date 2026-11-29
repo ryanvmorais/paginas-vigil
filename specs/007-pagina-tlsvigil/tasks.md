@@ -1,6 +1,6 @@
 ---
 feature: Página do TLSVigil — site novo, em português e em inglês, com marca, hospedagem e publicação
-status: em andamento
+status: concluído
 date: 2026-11-28
 related: [002-tema, 003-medicao, 004-pagina-webvigil, 005-pagina-mailvigil, 006-hospedagem]
 origin: conception
@@ -148,7 +148,7 @@ ar; o site fora do deploy; os textos; a publicação; a verificação final.
       bate com `PRODUTOS`, vista falhando sem o site. — RF-13, ADR-6
 - [x] `.github/lighthouse/producao-tlsvigil-mobile.json` e `-desktop.json`, com as duas páginas do domínio, e
       `test/lighthouse-producao.test.ts` com o site novo. — RF-13, RNF-02
-- [ ] Depois do merge, o deploy do TLSVigil verde: o domínio próprio criado, a conferência no ar (corpo,
+- [x] Depois do merge, o deploy do TLSVigil verde: o domínio próprio criado, a conferência no ar (corpo,
       cabeçalhos, 404, `robots.txt`, `sitemap.xml`, `security.txt`) e o Lighthouse de produção aprovados; o
       endereço `workers.dev` não responde. — RF-13
 - [x] Portão de qualidade. — RNF-01 — Resultado: verde (Prettier, ESLint, typecheck, 588 testes, build
@@ -156,16 +156,36 @@ ar; o site fora do deploy; os textos; a publicação; a verificação final.
 
 ## Etapa 4 — Verificação final e fechamento
 
-- [ ] Inventário final em Chrome real, a 360, 390, 430, 768 e 1280 px, claro e escuro, nos dois idiomas, com e
+- [x] Inventário final em Chrome real, a 360, 390, 430, 768 e 1280 px, claro e escuro, nos dois idiomas, com e
       sem JavaScript, no domínio no ar e no build: texto, fatos, links, botões, terminal, issue e rodapé dos três
-      sites; cada achado corrigido, descartado com motivo ou levado ao mantenedor. — RF-01, RF-09, RF-11
-- [ ] axe-core em todas as combinações, sem violação; Tab e foco do menu e do banner; leitor de tela (NVDA) na
-      página do TLSVigil, nos dois idiomas; celular real. — RNF-02
-- [ ] Medição no ar: a escolha do banner feita num site vale no TLSVigil, e com o aceite o `gtag.js` carrega dentro
-      da CSP. — RF-14
-- [ ] Documentação: os READMEs (nos dois idiomas), o `CLAUDE.md`, o `docs/stack.md`, a descrição do
+      sites; cada achado corrigido, descartado com motivo ou levado ao mantenedor. — RF-01, RF-09, RF-11 —
+      Resultado: no domínio no ar, as 20 combinações do TLSVigil sem elemento fora da tela (o terminal rola dentro
+      da própria caixa); os 20 links das seis páginas respondem 200; o rodapé de cada site lista os outros dois no
+      idioma da página; sem JavaScript, a página fica inteira, sem banner e sem botão de copiar. Nenhum achado.
+- [x] axe-core em todas as combinações, sem violação; Tab e foco do menu e do banner; leitor de tela (NVDA) na
+      página do TLSVigil, nos dois idiomas; celular real. — RNF-02 — Resultado: axe-core 4.14.0 no build com a CSP
+      e a medição de teste, 120 combinações (três sites, dois idiomas, dois temas, cinco larguras, banner aberto e
+      recusado): nenhuma violação, nenhuma rolagem lateral, nenhum erro de console. Tab: o banner vem primeiro;
+      recusar leva o foco ao conteúdo; "Gerenciar Cookies" reabre com o foco no título e Escape o devolve ao
+      botão; o menu do celular abre com Enter, percorre as quatro seções e fecha com Escape, de volta ao botão.
+      NVDA 2026.3.1 no Chrome, nos dois idiomas: o banner é anunciado como região, com os botões nomeados; a
+      recusa leva ao conteúdo, lido na ordem, com os títulos por nível, as listas, as figuras com legenda, o
+      terminal e a issue. Achado e corrigido: a cabeça da issue era lida "Abertaissue no seu repositório" (o build
+      tira o espaço entre as duas `<span>`, e num flex o espaço também some do desenho); com o espaço explícito e
+      a linha em fluxo de texto, o NVDA lê "Aberta issue no seu repositório", e o desenho fica igual (mesma
+      altura e quebra a 320, 360 e 1280 px). Dois testes no `issue.test.ts`, vistos falhando sem o espaço e com
+      o flex de volta. Celular real: conferido pelo mantenedor, sem achado.
+- [x] Medição no ar: a escolha do banner feita num site vale no TLSVigil, e com o aceite o `gtag.js` carrega dentro
+      da CSP. — RF-14 — Resultado: recusar no WebVigil grava `cookies-accepted=false` em `.ryanmorais.com.br`, e o
+      TLSVigil abre sem banner e sem pedido externo; aceitar grava `true`, e o TLSVigil abre sem banner, carrega o
+      `gtag.js` (200) e não registra violação de CSP. O envio ao Google foi respondido com 204 simulado, como na
+      spec 003, para não contar visita.
+- [x] Documentação: os READMEs (nos dois idiomas), o `CLAUDE.md`, o `docs/stack.md`, a descrição do
       `package.json` e o `specs/README.md` citam o terceiro site onde citam os outros dois; a capa dos READMEs
-      refeita com os três sites. — RF-15
-- [ ] Marcar a spec como `concluído` (os quatro arquivos e o roadmap) e conferir o teste de impessoalidade. —
-      RNF-06
-- [ ] Portão de qualidade completo. — RNF-01 — Resultado:
+      refeita com os três sites. — RF-15 — Resultado: a capa passa a
+      `paginas-vigil-astro-static-sites-trio-{pt,en}.png` (a anterior sai), com o teste de dimensões visto falhando
+      sem o arquivo novo.
+- [x] Marcar a spec como `concluído` (os quatro arquivos e o roadmap) e conferir o teste de impessoalidade. —
+      RNF-06 — Resultado: o teste de impessoalidade passa (67 casos).
+- [x] Portão de qualidade completo. — RNF-01 — Resultado: verde (Prettier, ESLint, typecheck, 590 testes, build
+      dos três sites com e sem medição, cada um com o `verificar-dist` sem problemas).

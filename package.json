@@ -1,7 +1,7 @@
 {
   "name": "paginas-vigil",
   "private": true,
-  "description": "Sites estáticos de apresentação do WebVigil e do MailVigil, em Astro.",
+  "description": "Sites estáticos de apresentação do WebVigil, do MailVigil e do TLSVigil, em Astro.",
   "license": "Apache-2.0",
   "author": "Ryan Morais",
   "type": "module",

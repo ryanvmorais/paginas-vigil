@@ -2,9 +2,9 @@
 
 **Português (Brasil)** · [English](README.en.md)
 
-**Veja os sites:** [webvigil.ryanmorais.com.br](https://webvigil.ryanmorais.com.br) · [mailvigil.ryanmorais.com.br](https://mailvigil.ryanmorais.com.br)
+**Veja os sites:** [webvigil.ryanmorais.com.br](https://webvigil.ryanmorais.com.br) · [mailvigil.ryanmorais.com.br](https://mailvigil.ryanmorais.com.br) · [tlsvigil.ryanmorais.com.br](https://tlsvigil.ryanmorais.com.br)
 
-![Páginas Vigil: o topo dos sites do WebVigil e do MailVigil, em português, em janelas de navegador](docs/images/paginas-vigil-astro-static-sites-pt.png)
+![Páginas Vigil: o topo dos sites do WebVigil, do MailVigil e do TLSVigil, em português, em janelas de navegador](docs/images/paginas-vigil-astro-static-sites-trio-pt.png)
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
@@ -15,6 +15,7 @@
 
 - **[WebVigil](https://github.com/ryanvmorais/webvigil)**: scanner de vulnerabilidades web. O site está em [webvigil.ryanmorais.com.br](https://webvigil.ryanmorais.com.br).
 - **[MailVigil](https://github.com/ryanvmorais/mailvigil)**: analisador de relatórios DMARC que diz se o domínio já está pronto para `p=reject`. O site está em [mailvigil.ryanmorais.com.br](https://mailvigil.ryanmorais.com.br).
+- **[TLSVigil](https://github.com/ryanvmorais/tlsvigil)**: monitor de vencimento de certificado TLS e de domínio, que abre uma issue no repositório antes que algum deles vença. O site está em [tlsvigil.ryanmorais.com.br](https://tlsvigil.ryanmorais.com.br).
 
 Cada site existe em português e em inglês: o texto em português fica na raiz e o em inglês em `/en/`. As páginas são HTML estático gerado pelo Astro, sem framework de interface e sem servidor. O repositório tem um nome só, e não o de uma ferramenta, porque serve todos os sites.
 
@@ -22,7 +23,7 @@ Cada site existe em português e em inglês: o texto em português fica na raiz 
 
 ## O que tem aqui
 
-- **`apps/webvigil`** e **`apps/mailvigil`**: um site por ferramenta.
+- **`apps/webvigil`**, **`apps/mailvigil`** e **`apps/tlsvigil`**: um site por ferramenta.
 - **`packages/tema`**: o tema que os sites compartilham: fontes, estilos, layout bilíngue, blocos de interface e a conferência de que todo texto existe nos dois idiomas.
 - **`scripts/`**: a conferência do HTML gerado, a política de segurança de conteúdo (CSP) e os arquivos de hospedagem (`_headers`, `robots.txt`, `sitemap.xml`), gerados no build de cada site; e a conferência do que está no ar, rodada pelo deploy.
 - **`.github/workflows/`**: o CI, as análises de segurança, o Lighthouse e o deploy.
@@ -49,9 +50,10 @@ git config core.hooksPath .githooks
 # Rode um site em modo de desenvolvimento (troque pelo site que quiser)
 pnpm --filter webvigil dev
 pnpm --filter mailvigil dev
+pnpm --filter tlsvigil dev
 ```
 
-A medição de audiência (Google Analytics 4 com consentimento) fica desligada por padrão. Para ligá-la, copie `.env.example` para `.env` e preencha `PUBLIC_GA_MEASUREMENT_ID`: sem ele a página não tem medição, banner de cookies nem o controle "Gerenciar Cookies".
+A medição de audiência (Google Analytics 4 com consentimento) fica desligada por padrão. Para ligá-la no modo de desenvolvimento, copie `.env.example` para `.env` e preencha `PUBLIC_GA_MEASUREMENT_ID`: sem ele a página não tem medição, banner de cookies nem o controle "Gerenciar Cookies".
 
 O portão de qualidade, o mesmo do CI e do pre-commit:
 
@@ -77,11 +79,11 @@ pnpm format
 
 O build de cada site termina conferindo o HTML gerado (`scripts/verificar-dist.mjs`) e falha se achar `<script>` sem `src`, `<style>` ou `style=`, âncora que aponta para nada ou recurso fora da política de segurança de conteúdo.
 
-Para ver o que o visitante verá, construa um site e sirva o build (com o `.env` preenchido, a página sai com medição e banner):
+Para ver o que o visitante verá, construa um site e sirva o build. No build, o identificador vem do terminal, não do `.env`: o gerador do `_headers` lê a variável do ambiente do processo, e um identificador só no `.env` faz o build falhar na conferência do HTML gerado.
 
 ```bash
-# Troque webvigil pelo site que quiser
-pnpm --filter webvigil build
+# Troque webvigil pelo site que quiser; sem a variável, a página sai sem medição e sem banner
+PUBLIC_GA_MEASUREMENT_ID=G-TESTE12345 pnpm --filter webvigil build
 pnpm --filter webvigil preview
 ```
 
