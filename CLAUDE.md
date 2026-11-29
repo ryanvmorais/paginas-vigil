@@ -2,16 +2,17 @@
 
 ## Visão geral do projeto
 
-Sites estáticos de apresentação de duas ferramentas de código aberto: o
-[WebVigil](https://github.com/ryanvmorais/webvigil) (scanner de vulnerabilidades web) e o
-[MailVigil](https://github.com/ryanvmorais/mailvigil) (analisador de relatórios DMARC). Astro, TypeScript,
-um workspace pnpm. Cada site é publicado no próprio subdomínio (`webvigil.ryanmorais.com.br` e
-`mailvigil.ryanmorais.com.br`) e existe em português (`/`) e em inglês (`/en/`).
+Sites estáticos de apresentação de três ferramentas de código aberto: o
+[WebVigil](https://github.com/ryanvmorais/webvigil) (scanner de vulnerabilidades web), o
+[MailVigil](https://github.com/ryanvmorais/mailvigil) (analisador de relatórios DMARC) e o
+[TLSVigil](https://github.com/ryanvmorais/tlsvigil) (aviso de vencimento de certificado TLS e domínio). Astro,
+TypeScript, um workspace pnpm. Cada site é publicado no próprio subdomínio (`webvigil.ryanmorais.com.br`,
+`mailvigil.ryanmorais.com.br` e `tlsvigil.ryanmorais.com.br`) e existe em português (`/`) e em inglês (`/en/`).
 
 > Cuidado: o nome do repositório (`paginas-vigil`) é exceção à regra "nome do repositório = subdomínio",
-> porque um repositório serve dois subdomínios. Não renomeie para casar com um deles.
+> porque um repositório serve vários subdomínios. Não renomeie para casar com um deles.
 
-Estado: os dois sites estão no ar, cada um no seu subdomínio, com a página inteira (português e inglês), o tema e a marca (favicon, ícone de tela inicial e imagem social). Cada merge na `main` com o CI verde publica os dois (`deploy.yml`) e confere o que ficou no ar. A medição (Google Analytics 4 com consentimento) liga com o identificador do ambiente `producao`; a política de privacidade mora no domínio-pai (`ryanmorais.com.br`).
+Estado: os três sites estão no ar, cada um no seu subdomínio, com a página inteira (português e inglês), o tema e a marca (favicon, ícone de tela inicial e imagem social). Cada merge na `main` com o CI verde publica os três (`deploy.yml`) e confere o que ficou no ar. A medição (Google Analytics 4 com consentimento) liga com o identificador do ambiente `producao`; a política de privacidade mora no domínio-pai (`ryanmorais.com.br`).
 
 ## Comandos comuns
 
@@ -33,6 +34,7 @@ pnpm format
 # Um site só (modo de desenvolvimento)
 pnpm --filter webvigil dev
 pnpm --filter mailvigil dev
+pnpm --filter tlsvigil dev
 ```
 
 Para conferir o que o visitante verá, construa e sirva o build (no `cmd`; `rem` é o comentário dele):
@@ -63,7 +65,7 @@ comando por `;`); no bash, `PUBLIC_GA_MEASUREMENT_ID=G-TESTE12345 pnpm --filter 
 ## Arquitetura
 
 ```text
-packages/tema/        # tema e utilidades compartilhados pelos dois sites
+packages/tema/        # tema e utilidades compartilhados pelos sites
   src/idiomas.ts      # IDIOMAS e chavesFaltantes: confere a paridade pt/en dos dicionários
   src/medicao.ts      # validarIdMedicao: só o formato G-XXXXXXXXXX liga a medição
   src/politica.ts     # endereço da política de privacidade do domínio-pai e domínio do cookie de escolha
@@ -88,11 +90,14 @@ packages/tema/        # tema e utilidades compartilhados pelos dois sites
   src/fontes/         # woff2 em subconjunto das três fontes, a licença OFL e o LEIAME de regeração
 apps/webvigil/        # site do WebVigil
 apps/mailvigil/       # site do MailVigil
+apps/tlsvigil/        # site do TLSVigil
   src/pages/          # (em cada app) páginas Astro: português na raiz, inglês em en/ (index e 404)
   src/textos.ts       # (em cada app) dicionários pt/en do site, com o teste de paridade em textos.test.ts
   src/terminais.ts    # (em cada app) as saídas de terminal mostradas na página
   src/componentes/    # (em cada app) Logo.astro, Vitrine.astro (a montagem das seções com o tema) e Erro404.astro
-  src/assets/relatorio/ # (em cada app) capturas do relatório por idioma, tamanho e esquema de cor (webvigil só em inglês)
+  src/assets/relatorio/ # (webvigil e mailvigil) capturas do relatório por idioma, tamanho e esquema de cor (webvigil só
+                      # em inglês); o TLSVigil não tem relatório HTML e mostra a issue que a Action abre:
+                      # src/issue.ts (o conteúdo, com teste ao lado) e src/componentes/Issue.astro
   public/             # (em cada app) a marca, servida na raiz do site: favicon.svg, apple-touch-icon.png (180 px) e
                       # social-pt.png e social-en.png (1280 x 640, o og:image do layout); e o
                       # .well-known/security.txt (RFC 9116), com o `Expires` que o teste obriga a renovar
@@ -155,7 +160,7 @@ test/                 # testes do repositório: impessoalidade.test.ts (ver "Con
 > `vite.envDir` dos apps aponta para a raiz): vazio ou fora do formato significa página sem medição, sem
 > banner e sem o controle "Gerenciar Cookies", e o build segue. A escolha do visitante fica no cookie
 > `cookies-accepted`, de domínio, que vale também no domínio-pai (`ryanmorais.com.br`), com recuo para o `localStorage` e
-> depois para a memória. O CI constrói os dois sites com e sem medição (identificador de teste
+> depois para a memória. O CI constrói os sites com e sem medição (identificador de teste
 > `G-TESTE12345`), e o Lighthouse mede a página com o banner aberto.
 
 > Cuidado: as imagens sociais (`apps/*/public/social-*.png`) são PNG montados à mão, não gerados no build:

@@ -4,11 +4,12 @@ Cada tecnologia que sustenta as Páginas Vigil: o que faz, por que foi escolhida
 
 Este mapa não é exaustivo: o grafo completo de versões está no `pnpm-lock.yaml`. Aqui está a forma do projeto e o raciocínio por trás de cada peça.
 
-O projeto gera dois sites estáticos a partir de um workspace, e a mesma sequência de conferências roda na máquina de quem desenvolve e no CI:
+O projeto gera três sites estáticos a partir de um workspace, e a mesma sequência de conferências roda na máquina de quem desenvolve e no CI:
 
 ```text
 packages/tema  ──►  apps/webvigil  ──┐
-  (compartilhado)   apps/mailvigil ──┴──►  astro build  ──►  apps/<site>/dist (HTML estático)
+  (compartilhado)   apps/mailvigil ──┤
+                    apps/tlsvigil  ──┴──►  astro build  ──►  apps/<site>/dist (HTML estático)
                                                     ▲                  │
 Prettier · ESLint · astro check · Vitest ───────────┘                  ▼
   pre-commit local e job `qualidade` do CI            deploy.yml ──► Cloudflare (Workers Static Assets)
@@ -32,9 +33,9 @@ O código dos sites e do pacote `tema`. O `tsc` confere os tipos em modo estrito
 
 ### Node 26 e pnpm 12 (workspace)
 
-O Node roda as ferramentas de desenvolvimento. O pnpm instala as dependências e organiza o repositório em três pacotes (`packages/tema`, `apps/webvigil`, `apps/mailvigil`) que se enxergam por `workspace:*`. As versões compartilhadas moram num `catalog:` em `pnpm-workspace.yaml`, e `minimumReleaseAge` faz uma release nova esperar uma semana antes de ser instalada. `trustPolicy: no-downgrade` recusa a versão publicada com menos garantia que as anteriores (por exemplo, sem a proveniência que as outras tinham).
+O Node roda as ferramentas de desenvolvimento. O pnpm instala as dependências e organiza o repositório em quatro pacotes (`packages/tema`, `apps/webvigil`, `apps/mailvigil`, `apps/tlsvigil`) que se enxergam por `workspace:*`. As versões compartilhadas moram num `catalog:` em `pnpm-workspace.yaml`, e `minimumReleaseAge` faz uma release nova esperar uma semana antes de ser instalada. `trustPolicy: no-downgrade` recusa a versão publicada com menos garantia que as anteriores (por exemplo, sem a proveniência que as outras tinham).
 
-**Por que esta:** um repositório só serve os dois sites sem duplicar tema, configuração nem CI. Alternativa descartada: npm workspaces, que não têm catálogo de versões nem a espera por release nova. O pnpm também instala só o que cada pacote declara, o que evita dependência fantasma.
+**Por que esta:** um repositório só serve os três sites sem duplicar tema, configuração nem CI. Alternativa descartada: npm workspaces, que não têm catálogo de versões nem a espera por release nova. O pnpm também instala só o que cada pacote declara, o que evita dependência fantasma.
 
 **Estudar:** `pnpm-workspace.yaml` (`packages`, `catalog`, `minimumReleaseAge`, `trustPolicy`), `pnpm --filter`, `workspace:*`, `pnpm install --frozen-lockfile`, o campo `packageManager`.
 
@@ -124,7 +125,7 @@ O CI. O job `qualidade` roda formatação, lint, tipos, testes e build; o job `s
 
 ### Cloudflare Workers Static Assets e `wrangler`
 
-A hospedagem. Cada site é um projeto próprio na Cloudflare, descrito pelo `apps/<site>/wrangler.json`: o domínio personalizado (`webvigil.ryanmorais.com.br` ou `mailvigil.ryanmorais.com.br`), a pasta `dist/` como ativos, a página 404 do próprio site e o `workers.dev` e a pré-visualização desligados, para o site ter um endereço só. Não há código de servidor: a Cloudflare serve os arquivos como estão. O `wrangler` publica, e entra por `npx` numa versão fixada no `deploy.yml`, nunca como dependência. Como a árvore dele é resolvida na hora, sem lockfile, o `npm_config_min_release_age` do workflow aplica a ela a mesma semana de espera do pnpm.
+A hospedagem. Cada site é um projeto próprio na Cloudflare, descrito pelo `apps/<site>/wrangler.json`: o domínio personalizado (`webvigil.ryanmorais.com.br`, `mailvigil.ryanmorais.com.br` ou `tlsvigil.ryanmorais.com.br`), a pasta `dist/` como ativos, a página 404 do próprio site e o `workers.dev` e a pré-visualização desligados, para o site ter um endereço só. Não há código de servidor: a Cloudflare serve os arquivos como estão. O `wrangler` publica, e entra por `npx` numa versão fixada no `deploy.yml`, nunca como dependência. Como a árvore dele é resolvida na hora, sem lockfile, o `npm_config_min_release_age` do workflow aplica a ela a mesma semana de espera do pnpm.
 
 **Por que esta:** serve HTML estático com domínio, certificado e cache sem servidor para cuidar, e dois projetos separados deixam um deploy falhar sem derrubar o outro site. O `wrangler` fora do `package.json` evita que a árvore dele derrube o `pnpm audit`, como a do `@lhci/cli`.
 
