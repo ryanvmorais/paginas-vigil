@@ -689,6 +689,14 @@ describe("verificarHtml: rodapé com os outros produtos (regra 9, RF-11)", () =>
     expect(verificarHtml(html)).toEqual([]);
   });
 
+  it("ignora um rodapé dentro de comentário", () => {
+    const html = comRodape({ links: [`${MAIL}/`, `${TLS}/`] }).replace(
+      "<main></main>",
+      `<main></main><!-- <footer><a href="${WEB}/">x</a></footer> -->`,
+    );
+    expect(verificarHtml(html)).toEqual([]);
+  });
+
   it("acusa a página com data-produto sem rodapé", () => {
     const html = pagina({ lang: ' lang="pt-BR" data-produto="webvigil"' });
     expect(verificarHtml(html)).toEqual(["página com data-produto sem <footer>"]);

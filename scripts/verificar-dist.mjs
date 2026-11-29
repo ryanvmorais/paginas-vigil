@@ -320,6 +320,36 @@ const conferirSemIndexacao = (tags) => {
   return problemas;
 };
 
+// Comentário ou a abertura/fechamento do `<footer>`, o que vier primeiro (o grupo 1 é a barra do fechamento).
+const COMENTARIO_OU_RODAPE = new RegExp(
+  `${COMENTARIO.source}|<(/?)footer(?![a-z0-9-])[^>]*>`,
+  "gi",
+);
+
+/**
+ * Acha o trecho do `<footer>` fora de comentários, numa passada só, como o `lerTags`: apagar os
+ * comentários antes com `replace` poderia formar um `<!--` novo (CodeQL
+ * `js/incomplete-multi-character-sanitization`).
+ *
+ * @param {string} html - documento HTML
+ * @returns {string | undefined} o HTML de dentro do primeiro `<footer>`, ou `undefined` sem rodapé
+ */
+const trechoDoRodape = (html) => {
+  let inicio;
+  for (const casamento of html.matchAll(COMENTARIO_OU_RODAPE)) {
+    const barra = casamento[1];
+    if (barra === undefined) {
+      continue; // comentário
+    }
+    if (barra === "" && inicio === undefined) {
+      inicio = casamento.index + casamento[0].length;
+    } else if (barra === "/" && inicio !== undefined) {
+      return html.slice(inicio, casamento.index);
+    }
+  }
+  return undefined;
+};
+
 // Idioma publicado de cada `lang` que o `Pagina.astro` escreve no `<html>`.
 const IDIOMA_DO_LANG = { "pt-BR": "pt", en: "en" };
 
@@ -356,13 +386,11 @@ const conferirRodape = (html, tags) => {
   if (idioma === undefined) {
     return [`rodapé: o lang "${lang}" do <html> não é de um idioma publicado`];
   }
-  const semComentarios = html.replace(COMENTARIO, "");
-  const inicio = semComentarios.search(/<footer[\s>]/i);
-  const fim = inicio === -1 ? -1 : semComentarios.indexOf("</footer>", inicio);
-  if (fim === -1) {
+  const rodape = trechoDoRodape(html);
+  if (rodape === undefined) {
     return ["página com data-produto sem <footer>"];
   }
-  const encontrados = lerTags(semComentarios.slice(inicio, fim))
+  const encontrados = lerTags(rodape)
     .filter(({ nome }) => nome === "a")
     .map(({ atributos }) => atributos.get("href") ?? "")
     .filter(levaAProduto);
