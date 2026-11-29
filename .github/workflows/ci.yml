@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 # Pipeline de CI (GitHub Actions). Dois jobs independentes, para a falha de um não esconder a
 # do outro:
-#   qualidade  espelha o pre-commit local (.githooks/pre-commit) e confere o build dos dois
-#              sites, sem e com medição: prettier, eslint, typecheck, testes e build. Verde aqui
+#   qualidade  espelha o pre-commit local (.githooks/pre-commit) e confere o build de cada
+#              site, sem e com medição: prettier, eslint, typecheck, testes e build. Verde aqui
 #              significa o mesmo que verde num clone limpo
 #   seguranca  `pnpm audit` sobre o lockfile (as exceções aceitas ficam em pnpm-workspace.yaml)
 # O Node vem do `engines` do package.json (>=26) e o pnpm do campo `packageManager`.
@@ -60,10 +60,10 @@ jobs:
       - name: Testes
         run: pnpm test
 
-      - name: Build dos dois sites, sem medição
+      - name: Build dos sites, sem medição
         run: pnpm build
 
-      - name: Build dos dois sites, com medição
+      - name: Build dos sites, com medição
         # O identificador de teste liga o modo com medição (banner, controle e script de
         # consentimento) para o `verificar-dist` conferir também esse HTML contra a CSP. É um
         # valor sintético: nenhum identificador real entra no CI.
