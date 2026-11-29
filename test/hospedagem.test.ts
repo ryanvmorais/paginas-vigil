@@ -15,8 +15,11 @@ import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { PRODUTOS } from "../packages/tema/src/produtos";
+
 const RAIZ = resolve(__dirname, "..");
-const SITES = ["webvigil", "mailvigil"] as const;
+/** Os sites do repositório, um por produto da lista do tema (spec 007, ADR-1). */
+const SITES = PRODUTOS.map(({ id }) => id);
 
 /** Lê e interpreta um JSON do repositório (falha se não for JSON estrito). */
 const lerJson = (caminho: string) => JSON.parse(readFileSync(resolve(RAIZ, caminho), "utf8"));
@@ -75,7 +78,7 @@ describe.each(SITES)("wrangler.json de %s", (site) => {
   );
 });
 
-describe("domínios dos dois sites", () => {
+describe("domínios dos sites", () => {
   it(
     "são distintos entre si",
     async () => {

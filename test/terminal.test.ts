@@ -15,6 +15,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { saidaTerminal as saidaMailvigil } from "../apps/mailvigil/src/terminais";
+import { saidaTerminal as saidaTlsvigil } from "../apps/tlsvigil/src/terminais";
 import { saidaTerminal as saidaWebvigil } from "../apps/webvigil/src/terminais";
 import { IDIOMAS } from "../packages/tema/src/idiomas";
 
@@ -50,6 +51,7 @@ describe("terminal", () => {
   it.each([
     ["webvigil", saidaWebvigil],
     ["mailvigil", saidaMailvigil],
+    ["tlsvigil", saidaTlsvigil],
   ])("monta a saída do %s só com as tags e as cores do terminal.css", (_app, saidas) => {
     for (const idioma of IDIOMAS) {
       const saida = saidas[idioma];

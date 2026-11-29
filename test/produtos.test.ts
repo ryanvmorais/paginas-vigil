@@ -17,7 +17,7 @@ import { PRODUTOS } from "../packages/tema/src/produtos";
 const RAIZ = resolve(__dirname, "..");
 
 /** Produtos da lista sem app no repositório. */
-const SEM_APP: string[] = ["tlsvigil"];
+const SEM_APP: string[] = [];
 
 /** Lê o `site` do `astro.config.mjs` de um app, a fonte única do endereço. */
 const lerSite = async (site: string): Promise<string> => {
