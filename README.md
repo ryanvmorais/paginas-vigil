@@ -87,7 +87,7 @@ PUBLIC_GA_MEASUREMENT_ID=G-TESTE12345 pnpm --filter webvigil build
 pnpm --filter webvigil preview
 ```
 
-O mapa de cada tecnologia da stack, com o porquê de cada escolha, está em [docs/stack.md](docs/stack.md). O material de terceiros (um ícone e as fontes) está listado no [NOTICE](NOTICE). Para contribuir, veja o [CONTRIBUTING.md](CONTRIBUTING.md). Para relatar um problema de segurança, veja o [SECURITY.md](SECURITY.md).
+O mapa de cada tecnologia da stack, com o porquê de cada escolha, está em [docs/stack.md](docs/stack.md). O material de terceiros (as fontes) está listado no [NOTICE](NOTICE). Para contribuir, veja o [CONTRIBUTING.md](CONTRIBUTING.md). Para relatar um problema de segurança, veja o [SECURITY.md](SECURITY.md).
 
 ## Licença
 
