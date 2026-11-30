@@ -87,7 +87,7 @@ PUBLIC_GA_MEASUREMENT_ID=G-TESTE12345 pnpm --filter webvigil build
 pnpm --filter webvigil preview
 ```
 
-The map of every technology in the stack, with the reason behind each choice, is in [docs/stack.md](docs/stack.md) (in Portuguese). The third-party material (an icon and the fonts) is listed in [NOTICE](NOTICE). To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md) (in Portuguese). To report a security problem, see [SECURITY.md](SECURITY.md) (in Portuguese).
+The map of every technology in the stack, with the reason behind each choice, is in [docs/stack.md](docs/stack.md) (in Portuguese). The third-party material (the fonts) is listed in [NOTICE](NOTICE). To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md) (in Portuguese). To report a security problem, see [SECURITY.md](SECURITY.md) (in Portuguese).
 
 ## License
 

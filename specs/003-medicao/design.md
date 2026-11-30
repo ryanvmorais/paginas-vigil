@@ -72,7 +72,9 @@ não cita o Google Analytics nem a possibilidade de mudar a escolha, isso fica n
 ferramenta) e no controle "Gerenciar cookies" do rodapé, sempre visível quando há medição. O ícone é o
 `cookie-bite` do Font Awesome Free (licença CC BY 4.0, que exige atribuição): vai como SVG embutido no
 componente, com a atribuição no cabeçalho do arquivo e no `NOTICE` da raiz. Não entra a
-biblioteca nem a fonte de ícones.
+biblioteca nem a fonte de ícones. **Revisto:** o ícone passou a ser um desenho próprio (um disco, uma mordida e
+quatro gotas), também embutido como SVG, igual ao do banner do site principal. Sem material de terceiros, a
+atribuição saiu do componente e do `NOTICE`, que segue com as fontes.
 
 ## Estrutura
 
