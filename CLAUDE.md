@@ -220,8 +220,19 @@ test/                 # testes do repositório: impessoalidade.test.ts (ver "Con
 
 ## Fluxo de trabalho
 
-Uma issue, uma branch, um PR; o PR é mesclado pelo mantenedor depois da revisão. Antes de abrir o PR, rode o
+Uma branch por PR; o PR é mesclado pelo mantenedor depois da revisão. Antes de abrir o PR, rode o
 portão de qualidade e confira se os READMEs (nos dois idiomas) e este arquivo refletem a mudança.
+
+**Issue, PR ou spec, conforme o tamanho da mudança:**
+
+- **Simples** (escopo evidente pelo diff, sem decisão a discutir: texto, docs, dependência, CI,
+  correção pontual): direto num PR.
+- **Complexa** (pede contexto, tem mais de uma solução, muda comportamento visível ou cabe em mais
+  de um PR): uma issue antes, e o PR a fecha com `Closes #N`.
+- **Grande** (funcionalidade nova, arquitetura, contrato público, migração): uma spec em `specs/`
+  (requirements → design → tasks, cada fase aprovada antes da seguinte), acompanhada por uma issue.
+
+Na dúvida, o nível de cima.
 
 ## Specs
 
