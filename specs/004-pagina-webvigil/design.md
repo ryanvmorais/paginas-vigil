@@ -32,6 +32,9 @@ aprovados depois, com a estrutura aplicada, porque a escala e a largura mudam a 
 > **Revisto em 2026-11-06:** a reserva de rolagem do banner foi retirada (ADR-6, RF-11). Onde este documento
 > a descreve (visão geral, detalhes, estrutura, "Reserva de rolagem do banner", impacto, riscos e testes),
 > leia o histórico do que foi desenhado antes da revisão.
+>
+> **Revisto em 2026-12-02:** o recuo voltou, medido e no lugar do espaço de baixo do rodapé, pela WCAG 2.2
+> (critério 2.4.11). O desenho em vigor está na última revisão do ADR-6 e no RF-11.
 
 ## Mockup aprovado
 
@@ -311,6 +314,18 @@ Como `docs/` só existe em inglês, o rótulo de "Ler a documentação" em portu
   termina onde sempre terminou, sem espaço extra, e o cartão pode cobrir o fim do rodapé até o visitante
   escolher ou fechar o banner (o X é sempre visível). O observador, a classe e a propriedade
   `--altura-consentimento` saíram do script. O RF-11 passa a pedir isso.
+- **Revisto (2026-12-02):** o recuo voltou. A retirada não considerou a acessibilidade: com o cartão aberto,
+  os links do rodapé que recebiam o foco ficavam inteiramente cobertos (WCAG 2.2, critério 2.4.11). O
+  desenho novo:
+  - `medirRecuo` (`scripts/consentimento.ts`) grava `--recuo-consentimento` no `<html>`: a altura do cartão
+    (`offsetHeight`), a margem de baixo dele e 24 px de folga. Um `ResizeObserver` mede de novo enquanto o
+    banner está aberto e para ao fechar.
+  - O CSS do `Consentimento.astro` liga o recuo por
+    `html:has([data-consentimento]:not([hidden]))`, sem classe a pôr e tirar. O `scroll-padding-bottom`
+    vale em toda largura. O espaço de baixo do `.rodape` troca os 24 px dele pelo recuo, sem somar, só
+    abaixo de 1920 px: o conteúdo tem até 1080 px, centrado, e o cartão tem 392 px a 20 px da borda, de
+    modo que os dois só deixam de se cruzar acima de uns 1904 px.
+  - Na tela baixa (`height < 430px`), o cartão ocupa até 60% da altura e rola por dentro.
 
 ### ADR-7 — Moldura do terminal: sem mudança
 

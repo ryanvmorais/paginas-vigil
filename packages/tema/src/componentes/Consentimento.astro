@@ -204,4 +204,32 @@ const politica = POLITICA[idioma];
       width: 392px;
     }
   }
+
+  /*
+   * Recuo do fim da página com o cartão aberto (WCAG 2.2, critério 2.4.11; spec 004, RF-11 e ADR-6).
+   * Sem ele, o cartão cobria por inteiro os links do rodapé que recebiam o foco. O `--recuo-consentimento`
+   * vem de `medirRecuo` (`scripts/consentimento.ts`): a altura do cartão, a margem dele e a folga.
+   * - O `scroll-padding` para a rolagem do foco acima do cartão, em toda largura.
+   * - O espaço de baixo do rodapé vira o recuo, no lugar dos 24 px dele (não soma): o fim da página sobe
+   *   até acima do cartão, e entre os dois fica só a folga. Só abaixo de 1920 px: o conteúdo tem até
+   *   1080 px, centrado, e o cartão 392 px a 20 px da borda; os dois só deixam de se cruzar acima de
+   *   uns 1904 px, e dali o recuo só deixaria uma faixa vazia.
+   * - Na tela baixa, como a do zoom de 400%, o cartão ocupa até 60% da altura e rola por dentro.
+   */
+  :global(html:has([data-consentimento]:not([hidden]))) {
+    scroll-padding-bottom: var(--recuo-consentimento, 0px);
+  }
+
+  @media (width < 1920px) {
+    :global(html:has([data-consentimento]:not([hidden])) .rodape) {
+      padding-bottom: var(--recuo-consentimento, 24px);
+    }
+  }
+
+  @media (height < 430px) {
+    .consentimento {
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+  }
 </style>

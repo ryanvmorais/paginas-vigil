@@ -82,6 +82,24 @@ function apagarCookiesGoogle(): void {
   }
 }
 
+/** Folga entre o fim do rodapé e o cartão, em px (spec 004, ADR-6). */
+const FOLGA_DO_RECUO = 24;
+
+/**
+ * Grava no `<html>`, em `--recuo-consentimento`, quanto o fim da página sobe para sair de trás do cartão.
+ *
+ * O CSS do `Consentimento.astro` usa o valor no `scroll-padding` e no espaço de baixo do rodapé enquanto
+ * o banner está aberto (WCAG 2.2, critério 2.4.11; spec 004, RF-11). É a altura do cartão, a margem de
+ * baixo dele e a folga; o `offsetHeight` mede a caixa sem transformação.
+ *
+ * @param secao - o elemento `[data-consentimento]`, já visível
+ */
+function medirRecuo(secao: HTMLElement): void {
+  const margem = Number.parseFloat(getComputedStyle(secao).bottom) || 0;
+  const recuo = secao.offsetHeight + margem + FOLGA_DO_RECUO;
+  document.documentElement.style.setProperty("--recuo-consentimento", `${recuo}px`);
+}
+
 /**
  * Liga o banner de consentimento da página.
  *
@@ -114,9 +132,14 @@ function ligarBanner(secao: HTMLElement): void {
   // Quem reabriu o banner, para devolver o foco a ele depois; vazio na primeira visita.
   let origem: HTMLElement | undefined;
 
+  // A altura do cartão muda com o idioma, a largura e o zoom: medida de novo enquanto ele está aberto.
+  const observador = new ResizeObserver(() => medirRecuo(secao));
+
   /** Mostra o banner. */
   const abrir = (reaberto: boolean): void => {
     secao.hidden = false;
+    medirRecuo(secao);
+    observador.observe(secao);
     // O leitor de tela anuncia o título ao reabrir; na primeira visita nada recebe foco à força.
     if (reaberto) titulo.focus();
   };
@@ -124,6 +147,7 @@ function ligarBanner(secao: HTMLElement): void {
   /** Esconde o banner e devolve o foco: ao botão que o abriu, ou ao conteúdo na primeira visita. */
   const fechar = (): void => {
     secao.hidden = true;
+    observador.unobserve(secao);
     const alvo = origem ?? document.querySelector<HTMLElement>("main");
     if (alvo === null) return;
     if (origem === undefined) alvo.tabIndex = -1;

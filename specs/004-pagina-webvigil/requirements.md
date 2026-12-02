@@ -310,17 +310,26 @@ aprovado no `design.md` antes de qualquer código.
   **Then** a página do MailVigil continua correta e a escala é decidida no `design.md` com o mockup
   aprovado.
 
-### RF-11 — Sem reserva de rolagem para o banner (revisto em 2026-11-06)
+### RF-11 — Recuo do fim da página com o banner aberto (revisto em 2026-12-02)
 
-A versão aprovada pedia uma reserva proporcional ao cartão; o mantenedor a retirou por desnecessária.
+A versão aprovada pedia uma reserva proporcional ao cartão. Em 2026-11-06 o mantenedor a retirou por
+desnecessária, sem considerar a acessibilidade: com o cartão aberto, os links do rodapé que recebiam o foco do
+teclado ficavam inteiramente cobertos (os cinco no celular; "Gerenciar Cookies" e "English" no desktop, até
+uns 1904 px), o que reprova o critério 2.4.11 da WCAG 2.2 (foco não encoberto, nível AA). Em 2026-12-02 o
+recuo voltou, medido e no lugar do espaço de baixo do rodapé (ADR-6).
 
-- **Given** o banner de consentimento aberto, nos dois idiomas, no desktop e no celular
+- **Given** o banner de consentimento aberto, nos dois idiomas, abaixo de 1920 px de largura
   **When** o visitante rola até o fim
-  **Then** a página termina onde termina sem o banner, sem espaço reservado: o cartão pode cobrir o fim do
-  rodapé, e o visitante o fecha pelo X ou escolhendo.
+  **Then** o fim do rodapé sobe até 24 px acima do cartão, e nada do rodapé fica atrás dele.
+- **Given** o banner aberto, em qualquer largura
+  **When** o foco do teclado chega a um link do rodapé
+  **Then** a página rola até o link ficar acima do cartão.
+- **Given** o banner aberto, a partir de 1920 px
+  **When** o visitante rola até o fim
+  **Then** o rodapé termina como sem o banner: o cartão fica ao lado do conteúdo, sem cruzá-lo.
 - **Given** o visitante que aceitou ou recusou
   **When** o banner fecha
-  **Then** o rodapé fica à mostra, com o "Gerenciar Cookies" para reabri-lo.
+  **Then** o recuo some, e o rodapé termina rente ao fim da página, com o "Gerenciar Cookies" para reabri-lo.
 
 ## Requisitos não-funcionais
 
@@ -382,7 +391,7 @@ Nenhuma.
   página tem inconsistências em mais de um eixo.
 - **Estrutura (2026-11-06):** escala tipográfica com corpo de 16 px e abertura de 17 a 18 px (RF-10); seção
   do relatório com a captura regerada (RF-07, RF-08); terminal regerado com o achado crítico (RF-07); reserva
-  do banner ajustada ao cartão, depois retirada (RF-11).
+  do banner ajustada ao cartão, depois retirada (RF-11); recolocada em 2026-12-02, pela WCAG 2.2.
 - **Revisão no design (2026-11-06):** depois do mockup, o mantenedor trocou a seção do relatório em duas
   colunas por três blocos empilhados na largura inteira, com os textos de leitura também em largura inteira e
   a caixa "O que ele não faz" empilhada (RF-08); a navegação do celular é o ícone de menu (RF-06); e o item da
