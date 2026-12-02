@@ -80,6 +80,9 @@ ele.
 
 > **Revista em 2026-11-06:** a reserva entregue por esta etapa foi retirada por decisão do mantenedor (ver
 > RF-11 e ADR-6). O texto abaixo é o histórico do que foi feito.
+>
+> **Revista em 2026-12-02:** o recuo voltou, pela WCAG 2.2 (critério 2.4.11), com o desenho da última revisão
+> do ADR-6: medido no `<html>`, no lugar do espaço de baixo do rodapé e só abaixo de 1920 px.
 
 - [x] `packages/tema/src/scripts/consentimento.ts`: com o banner aberto, medir o cartão (`ResizeObserver`) e escrever a altura em `--altura-consentimento` no `<body>`; ao fechar, remover a propriedade e a classe. Usa a decisão do spike da Etapa 0. — RF-11, ADR-6
 - [x] `packages/tema/src/componentes/Consentimento.astro`: a reserva passa a ser `altura do cartão + margem (12 px no celular, 20 px no desktop) + 16 px`, no lugar dos 300 e 270 px fixos. — RF-11

@@ -399,6 +399,88 @@ describe("recuos do armazém no navegador", () => {
   });
 });
 
+describe("recuo do fim da página (WCAG 2.2, 2.4.11)", () => {
+  /** Observador de tamanho falso: guarda a função e os elementos observados. */
+  class ObservadorFalso {
+    static ultimo: ObservadorFalso | undefined;
+    readonly observados = new Set<Element>();
+    constructor(readonly aoMudar: () => void) {
+      ObservadorFalso.ultimo = this;
+    }
+    observe(alvo: Element): void {
+      this.observados.add(alvo);
+    }
+    unobserve(alvo: Element): void {
+      this.observados.delete(alvo);
+    }
+    disconnect(): void {
+      this.observados.clear();
+    }
+  }
+
+  const recuo = () => document.documentElement.style.getPropertyValue("--recuo-consentimento");
+
+  /** O happy-dom não desenha: a altura do cartão e a margem dele vêm daqui. */
+  function darTamanho(altura: number): void {
+    Object.defineProperty(banner(), "offsetHeight", { configurable: true, value: altura });
+  }
+
+  beforeEach(() => {
+    ObservadorFalso.ultimo = undefined;
+    vi.stubGlobal("ResizeObserver", ObservadorFalso);
+    document.documentElement.style.removeProperty("--recuo-consentimento");
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("aberto, grava a altura do cartão, a margem e 24 px de folga, e passa a observá-lo", async () => {
+    montarPagina();
+    banner().style.bottom = "20px";
+    darTamanho(180);
+
+    await carregarScript();
+
+    expect(recuo()).toBe("224px");
+    expect(ObservadorFalso.ultimo?.observados.has(banner())).toBe(true);
+  });
+
+  it("mede de novo quando o cartão muda de altura", async () => {
+    montarPagina();
+    banner().style.bottom = "12px";
+    darTamanho(180);
+    await carregarScript();
+
+    darTamanho(201);
+    ObservadorFalso.ultimo?.aoMudar();
+
+    expect(recuo()).toBe("237px");
+  });
+
+  it("fechado pela escolha, para de observar o cartão", async () => {
+    montarPagina();
+    await carregarScript();
+    expect(ObservadorFalso.ultimo?.observados.has(banner())).toBe(true);
+
+    clicar("[data-aceitar]");
+
+    expect(banner().hidden).toBe(true);
+    expect(ObservadorFalso.ultimo?.observados.size).toBe(0);
+  });
+
+  it("com escolha gravada, o banner não abre e nada é medido", async () => {
+    document.cookie = `${NOME_COOKIE}=false; Path=/; Domain=.ryanmorais.com.br`;
+    montarPagina();
+
+    await carregarScript();
+
+    expect(banner().hidden).toBe(true);
+    expect(recuo()).toBe("");
+    expect(ObservadorFalso.ultimo?.observados.size).toBe(0);
+  });
+});
+
 describe("página que não liga o banner", () => {
   /** Nada aconteceu: banner e Gerenciar ocultos, nenhum comando, nenhum cookie, nenhum script. */
   async function esperarNada(pagina: Pagina): Promise<void> {
@@ -471,5 +553,17 @@ describe("contrato com os componentes", () => {
     expect(componente("Rodape.astro")).toContain(
       '<button type="button" data-gerenciar-cookies hidden>',
     );
+  });
+
+  it("o recuo do Consentimento.astro para a rolagem e estica o rodapé, só abaixo de 1920 px", () => {
+    const fonte = componente("Consentimento.astro");
+    const aberto = ":global(html:has([data-consentimento]:not([hidden])))";
+
+    expect(fonte).toContain(`${aberto} {\n    scroll-padding-bottom: var(--recuo-consentimento`);
+    expect(fonte).toMatch(
+      /@media \(width < 1920px\) \{\s*:global\(html:has\(\[data-consentimento\]:not\(\[hidden\]\)\) \.rodape\) \{\s*padding-bottom: var\(--recuo-consentimento/,
+    );
+    // A regra do rodapé depende da classe que o Rodape.astro dá ao <footer>.
+    expect(componente("Rodape.astro")).toContain('<footer class="rodape">');
   });
 });

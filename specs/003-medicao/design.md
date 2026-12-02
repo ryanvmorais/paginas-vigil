@@ -192,9 +192,12 @@ Estrutura do `Consentimento.astro` (as classes e o visual saem do mockup):
   fechar com Esc (que mantém a escolha atual), volta ao botão que abriu.
 - **Escolha atual:** o banner reaberto não repete a escolha anterior em texto (a linha "Sua escolha: …"
   saiu na spec 004, por ser desnecessária); os dois botões bastam.
-- **Reserva de rolagem (retirada na spec 004, ADR-6):** com o banner aberto o script põe uma classe no `<body>` que reserva, no fim da
-  página, o espaço do cartão (valor fixo por faixa de largura); a classe sai quando o banner fecha. Sem isso o
-  cartão cobriria o "Gerenciar cookies" do rodapé.
+- **Recuo do fim da página (revisto em 2026-12-02; desenho em vigor no ADR-6 da spec 004):** com o banner
+  aberto, o script grava no `<html>` a altura medida do cartão, mais a margem e uma folga, e o CSS a usa no
+  `scroll-padding` e no espaço de baixo do rodapé (só abaixo de 1920 px), enquanto
+  `html:has([data-consentimento]:not([hidden]))` valer. Sem isso o cartão cobriria os links do rodapé que
+  recebem o foco (WCAG 2.2, critério 2.4.11). A primeira versão, uma classe no `<body>` com valor fixo por
+  faixa de largura, foi trocada pela reserva medida e depois retirada na spec 004; a retirada foi revista.
 - **Rodapé:** o link "Política de privacidade" é sempre renderizado. O `<button data-gerenciar-cookies hidden>`
   só existe com medição, e o script o revela (mesmo padrão do botão de copiar do `Comando`).
 - **Link em inglês:** `politica.ts` guarda, por idioma, `href` e `traduzida`. A política em inglês existe
