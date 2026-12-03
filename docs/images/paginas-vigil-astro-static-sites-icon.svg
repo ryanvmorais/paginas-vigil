@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Páginas Vigil: um olho aberto sobre as cores dos sites">
+  <title>Páginas Vigil</title>
+  <path fill="#0f172a" d="M14 0H22V64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z"/>
+  <rect x="21" width="22" height="64" fill="#2563eb"/>
+  <path fill="#6d28d9" d="M42 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H42Z"/>
+  <svg x="7" y="7" width="50" height="50" viewBox="13 30 38 28">
+    <path fill="#ffffff" fill-rule="evenodd" d="M15 44Q32 32 49 44Q32 56 15 44ZM27.4 44a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0-9.2 0Z"/>
+  </svg>
+</svg>

@@ -102,3 +102,22 @@ describe("capa dos READMEs e social preview do repositório", () => {
     expect(statSync(join(RAIZ, ...caminho)).size).toBeLessThan(LIMITE_IMAGEM_SOCIAL);
   });
 });
+
+describe("ícone do título dos READMEs", () => {
+  const icone = texto("docs", "images", "paginas-vigil-astro-static-sites-icon.svg");
+  /** A cor do favicon de um app no tema claro, a primeira regra `fill` do `<style>`. */
+  const corDoApp = (app: string) =>
+    texto("apps", app, "public", "favicon.svg").match(/path\s*\{\s*fill:\s*(#[0-9a-f]{6})/i)?.[1];
+
+  it("tem uma faixa na cor de cada produto, na ordem da lista", () => {
+    // O olho por cima é branco; as outras cores do ícone são as faixas, da esquerda para a direita.
+    const faixas = [...icone.matchAll(/fill="(#[0-9a-f]{6})"/gi)]
+      .map((achado) => achado[1])
+      .filter((cor) => cor !== "#ffffff");
+    expect(faixas).toEqual(APPS.map(corDoApp));
+  });
+
+  it("monta as faixas sem máscara nem recorte", () => {
+    expect(icone).not.toMatch(MASCARA_OU_RECORTE);
+  });
+});

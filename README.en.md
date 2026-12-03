@@ -1,4 +1,4 @@
-# Páginas Vigil
+# <img align="absmiddle" alt="Páginas Vigil logo: an open eye over the colors of the sites" src="docs/images/paginas-vigil-astro-static-sites-icon.svg" width="30"> Páginas Vigil
 
 [Português (Brasil)](README.md) · **English**
 
