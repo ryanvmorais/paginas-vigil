@@ -4,9 +4,13 @@
  *
  * Os botões entram no slot `acoes` e o `Comando` no slot `comando`; o resto é texto. O título ocupa a
  * largura da coluna (até 50 px) e, no celular, quebra equilibrado (`text-wrap: balance`); termine-o com
- * espaços não separáveis para a quebra cair na frase. O bloco do comando leva `id="instalar"`, o alvo
- * do item "Instalar" da navegação.
+ * espaços não separáveis para a quebra cair na frase. O grupo colado sai num `span.junto` (`separarFinal`)
+ * que só fica junto de 360 px para cima: abaixo disso ele pode ser mais largo que a coluna e faria a
+ * página rolar de lado (WCAG 1.4.10). O bloco do comando leva `id="instalar"`, o alvo do item
+ * "Instalar" da navegação.
  */
+import { separarFinal } from "../titulo";
+
 export interface Props {
   titulo: string;
   /** Parágrafo de apoio, na largura da coluna. */
@@ -16,10 +20,14 @@ export interface Props {
 }
 
 const { titulo, apoio, fina } = Astro.props;
+const { inicio, fim } = separarFinal(titulo);
 ---
 
 <section class="envoltorio topo">
-  <h1>{titulo}</h1>
+  <h1>
+    {inicio}
+    {fim && <span class="junto">{fim}</span>}
+  </h1>
   <p class="apoio">{apoio}</p>
   <div class="acoes">
     <slot name="acoes" />
@@ -49,6 +57,11 @@ const { titulo, apoio, fina } = Astro.props;
     text-wrap: pretty;
   }
 
+  /* O grupo final do título não quebra; abaixo de 360 px a regra do fim do arquivo o solta. */
+  .junto {
+    white-space: nowrap;
+  }
+
   .apoio {
     color: var(--text-2);
     font-size: var(--fs-abertura);
@@ -70,6 +83,14 @@ const { titulo, apoio, fina } = Astro.props;
   @media (max-width: 560px) {
     h1 {
       text-wrap: balance;
+    }
+  }
+
+  /* Em 320 px (ou 1280 px com zoom de 400%) o grupo colado não cabe na coluna de 280 px: melhor uma
+   * palavra sozinha na última linha que a página rolando de lado. */
+  @media (max-width: 359px) {
+    .junto {
+      white-space: normal;
     }
   }
 

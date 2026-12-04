@@ -75,6 +75,7 @@ packages/tema/        # tema e utilidades compartilhados pelos sites
                       # (cada módulo .ts tem o teste ao lado, em *.test.ts)
   src/caminhos.ts     # troca o idioma e calcula o caminho da outra versão da página (links e seletor)
   src/palavras.ts     # envolve cada palavra de um comando num span, para a linha não quebrar no hífen (Passos)
+  src/titulo.ts       # separa o fim colado (U+00A0) do título do Topo, que só fica junto de 360 px para cima
   src/textos.ts       # rótulos que o próprio tema emite (seletor de idioma, navegação, botão de copiar)
   src/layouts/        # Pagina.astro: casca da página (head, SEO bilíngue, cabeçalho, rodapé); `indexavel={false}` (a 404)
                       # emite noindex e tira canonical, alternate e og:*
