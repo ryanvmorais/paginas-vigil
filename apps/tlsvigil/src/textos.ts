@@ -107,7 +107,7 @@ const pt = {
           "3": {
             titulo: "Os limites do aviso",
             texto:
-              "Avisa quando faltam menos de 14 dias para o certificado vencer e menos de 30 para o domínio; você muda cada limite no <code>tlsvigil.toml</code>.",
+              "Avisa quando faltam menos de 14 dias para o certificado vencer e menos de 30 para o domínio; você muda cada limite no <code>tlsvigil.toml</code>.",
           },
           "4": {
             titulo: "Também no terminal",
@@ -239,7 +239,7 @@ const en: TextosPagina = {
           "3": {
             titulo: "Alert thresholds",
             texto:
-              "It warns when fewer than 14 days are left before a certificate expires and fewer than 30 for a domain; you can change each threshold in <code>tlsvigil.toml</code>.",
+              "It warns when fewer than 14 days are left before a certificate expires and fewer than 30 for a domain; you can change each threshold in <code>tlsvigil.toml</code>.",
           },
           "4": {
             titulo: "Also in the terminal",

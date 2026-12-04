@@ -85,7 +85,7 @@ const pt = {
       "1": {
         titulo: "Modo seguro",
         intro:
-          "É o padrão. Só lê, nunca envia payload de ataque, e por isso pode apontar para produção. O scan tem prazo (4 horas por padrão, <code>--max-duration</code>) e, contra um alvo público, não se conecta a endereço interno.",
+          "É o padrão. Só lê, nunca envia payload de ataque, e por isso pode apontar para produção. O scan tem prazo (4 horas por padrão, <code>--max-duration</code>) e, contra um alvo público, não se conecta a endereço interno.",
         itens: {
           "1": {
             titulo: "Cabeçalhos e cookies",
@@ -226,7 +226,7 @@ const en: TextosPagina = {
       "1": {
         titulo: "Safe mode",
         intro:
-          "The default. It only reads and never sends attack payloads, so it can point at production. A scan has a deadline (4 hours by default, <code>--max-duration</code>) and, against a public target, does not connect to an internal address.",
+          "The default. It only reads and never sends attack payloads, so it can point at production. A scan has a deadline (4 hours by default, <code>--max-duration</code>) and, against a public target, does not connect to an internal address.",
         itens: {
           "1": {
             titulo: "Headers and cookies",
