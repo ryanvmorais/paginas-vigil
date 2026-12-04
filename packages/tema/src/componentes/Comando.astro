@@ -74,8 +74,11 @@ const t = textos[idioma].copiar;
     justify-content: center;
     flex: none;
     min-height: 44px;
-    padding: 0 14px;
-    border: 0;
+    /* A borda é transparente e só aparece no alto contraste do Windows, que apaga o fundo e pinta a
+     * borda com a cor do sistema: sem ela o botão vira texto solto (WCAG 1.4.11). A folga perde 1 px
+     * de cada lado para o botão manter a largura. */
+    padding: 0 13px;
+    border: 1px solid transparent;
     border-radius: 8px;
     background: var(--code);
     color: var(--text);
