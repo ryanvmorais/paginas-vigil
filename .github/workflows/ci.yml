@@ -95,4 +95,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Auditoria das dependências
-        run: pnpm audit
+        # Só alta e crítica reprovam: é a severidade que justifica furar a carência de uma semana
+        # (minimumReleaseAgeExclude). Baixa e moderada aparecem no log e esperam a correção chegar pela
+        # atualização normal, sem deixar o CI vermelho nem segurar o deploy.
+        run: pnpm audit --audit-level high
