@@ -3,7 +3,7 @@ feature: Página do TLSVigil — site novo, em português e em inglês, com marc
 status: concluído
 date: 2026-11-28
 related: [002-tema, 003-medicao, 004-pagina-webvigil, 005-pagina-mailvigil, 006-hospedagem]
-origin: conception
+origin: concepção
 ---
 
 # 007 — Página do TLSVigil — Tasks

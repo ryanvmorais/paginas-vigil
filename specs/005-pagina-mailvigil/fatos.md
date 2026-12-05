@@ -3,7 +3,7 @@ feature: Página do MailVigil — revisão completa de fatos, texto, imagens, li
 status: concluído
 date: 2026-11-06
 related: [002-tema, 003-medicao, 004-pagina-webvigil]
-origin: conception
+origin: concepção
 ---
 
 # 005 — Página do MailVigil: inventário de fatos

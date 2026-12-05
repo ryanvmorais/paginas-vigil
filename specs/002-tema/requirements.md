@@ -3,7 +3,7 @@ feature: Tema compartilhado — tokens, fontes, layout bilíngue e componentes d
 status: concluído
 date: 2026-11-05
 related: [001-fundacao]
-origin: conception
+origin: concepção
 ---
 
 # 002 — Tema

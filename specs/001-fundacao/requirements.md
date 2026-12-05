@@ -3,7 +3,7 @@ feature: Fundação — workspace pnpm, tema com paridade de idiomas, portão de
 status: concluído
 date: 2026-11-05
 related: []
-origin: reverse-engineering
+origin: engenharia reversa
 ---
 
 # 001 — Fundação
