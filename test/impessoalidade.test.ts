@@ -131,7 +131,7 @@ describe("impessoalidade: o nome do mantenedor", () => {
 // Comandos de skills pessoais: quem clona o repositório não os tem. O `(?<![\w/.-])` deixa passar
 // caminhos como `docs/stack.md` e `../specs/`.
 const COMANDOS_PESSOAIS =
-  /(?<![\w/.-])\/(spec|idioma|estilo-arquivos|fechar-sessao|atualizar-docs|atualizar-dependencias|atualizar-ferramentas|auditoria-[a-z]+|enxugar-memoria|revisar-dependabot|limpar-branches|nova-interface|novo-projeto|preparar-release|qualidade-python|stack)(?![\w-])/;
+  /(?<![\w/.-])\/(spec|idioma|estilo-arquivos|fechar-sessao|atualizar-docs|atualizar-dependencias|atualizar-ferramentas|auditoria-[a-z]+|enxugar-memoria|revisar-dependabot|limpar-branches|nova-interface|novo-projeto|preparar-release|qualidade(?:-python)?|stack)(?![\w-])/;
 
 // Pastas e caminhos da máquina de quem mantém o projeto.
 const CAMINHOS_PESSOAIS = /orientacoes-pessoais|~\/\.claude|[A-Za-z]:[\\/]Users[\\/]/;
@@ -146,8 +146,14 @@ const FLUXO_PESSOAL =
 const PENDENCIA_INTERNA = /\*\*(?:Pendente|Pendência|Depois do deploy|Só depois do deploy)\b/;
 
 // Documento ou ferramenta fora do repositório: quem clona não os alcança, então nada versionado
-// pode depender deles.
-const REFERENCIA_PRIVADA = /guia de operação|\bArtifact\b/;
+// pode depender deles. O link de um Artifact do claude.ai é rastro de sessão, que só o autor abre.
+const REFERENCIA_PRIVADA = /guia de operação|\bArtifact\b|claude\.ai\/(?:code\/)?artifacts?\//;
+
+// Nota da memória do Claude, que fica fora do repositório: wikilink com hífen ou caminho
+// `memory/<nome>`. O `[[entry]]` de um TOML não tem hífen e o `in-memory/` tem hífen antes: nenhum
+// dos dois casa.
+const NOTA_DA_MEMORIA =
+  /\[\[[a-z0-9]+(?:-[a-z0-9]+)+\]\]|(?<![\w/-])memory\/[a-z0-9]+(?:-[a-z0-9]+)+/;
 
 // Outro projeto do autor, citado como contexto de uma decisão ("no modelo do ...", "o site irmão").
 // O DMARC Fácil só aparece onde o MailVigil o apresenta de propósito, como convite com link: o
@@ -190,6 +196,11 @@ describe("impessoalidade: ferramentas e rotina pessoais", () => {
     expect(procurar(comTexto(), REFERENCIA_PRIVADA)).toEqual([]);
   });
 
+  it.skipIf(semGit)("nenhum arquivo aponta para uma nota da memória do Claude", () => {
+    // Traga para o próprio arquivo o fato que a nota guarda, em vez de apontar para ela.
+    expect(procurar(comTexto(), NOTA_DA_MEMORIA)).toEqual([]);
+  });
+
   it.skipIf(semGit)("nenhum arquivo cita outro projeto do autor como contexto", () => {
     const alvos = comTexto().filter((arquivo) => !PODEM_CITAR_O_DMARC_FACIL(arquivo));
 
@@ -225,6 +236,7 @@ const ACUSA: [string, RegExp, string[]][] = [
       "rode /nova-interface antes",
       "rode /novo-projeto antes",
       "rode /preparar-release antes",
+      "rode /qualidade antes",
       "rode /qualidade-python antes",
       "rode /stack antes",
       "(/spec)",
@@ -252,7 +264,21 @@ const ACUSA: [string, RegExp, string[]][] = [
     PENDENCIA_INTERNA,
     ["**Pendente:**", "**Pendência:**", "**Depois do deploy:**", "**Só depois do deploy:**"],
   ],
-  ["a referência privada", REFERENCIA_PRIVADA, ["no guia de operação", "num Artifact"]],
+  [
+    "a referência privada",
+    REFERENCIA_PRIVADA,
+    [
+      "no guia de operação",
+      "num Artifact",
+      "https://claude.ai/artifacts/abc",
+      "https://claude.ai/code/artifact/abc",
+    ],
+  ],
+  [
+    "a nota da memória",
+    NOTA_DA_MEMORIA,
+    ["veja [[paginas-vigil-decisoes]]", "em memory/lacunas-conhecidas.md"],
+  ],
   [
     "o outro projeto",
     OUTRO_PROJETO,
@@ -265,12 +291,30 @@ const DEIXA_PASSAR: [string, RegExp, string[]][] = [
   [
     "os comandos pessoais",
     COMANDOS_PESSOAIS,
-    ["docs/stack.md", "../specs/", "a/spec", "/stacks", "/spec-x", "/auditoria-"],
+    [
+      "docs/stack.md",
+      "../specs/",
+      "a/spec",
+      "/stacks",
+      "/spec-x",
+      "/auditoria-",
+      "/qualidades",
+      "/qualidade-x",
+    ],
   ],
   ["os caminhos pessoais", CAMINHOS_PESSOAIS, ["orientacoes pessoais", "~/claude", "C:Users\\x"]],
   ["o fluxo pessoal", FLUXO_PESSOAL, ["a autorização. O mantenedor", "avisar a equipe"]],
   ["a pendência interna", PENDENCIA_INTERNA, ["Pendente:", "**Pendentes:**"]],
-  ["a referência privada", REFERENCIA_PRIVADA, ["Artifacts", "guia de instalação"]],
+  [
+    "a referência privada",
+    REFERENCIA_PRIVADA,
+    ["Artifacts", "guia de instalação", "https://claude.ai/", "claude.ai/chat/x"],
+  ],
+  [
+    "a nota da memória",
+    NOTA_DA_MEMORIA,
+    ["[[entry]]", "cache in-memory/rapido-demais", "memory/notas", "memory"],
+  ],
   ["o outro projeto", OUTRO_PROJETO, ["DMARC", "site do irmão"]],
 ];
 
