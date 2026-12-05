@@ -181,8 +181,8 @@ test/                 # testes do repositório: impessoalidade.test.ts (ver "Con
   para comandos que só existem na máquina de quem mantém. `test/impessoalidade.test.ts` guarda isso em
   todo arquivo versionado: o nome do mantenedor, skills pessoais, caminhos da máquina dele, padrões do
   fluxo pessoal dele, marcadores de pendência interna, referências a documento ou ferramenta fora do
-  repositório (inclusive o link de um Artifact), notas da memória do Claude e outro projeto do autor
-  citado como contexto (o convite do MailVigil a esse projeto, com link, é a exceção).
+  repositório (inclusive o link de sessão do claude.ai), notas da memória do Claude e outro projeto
+  do autor citado como contexto (o convite do MailVigil a esse projeto, com link, é a exceção).
 - **Commits:** Conventional Commits. Os PRs são integrados com squash.
 
 ## Qualidade e automação
