@@ -110,8 +110,8 @@ apps/tlsvigil/        # site do TLSVigil
 .githooks/            # pre-commit: o portão de qualidade em modo verificação
 scripts/              # verificar-dist.mjs: confere o HTML gerado (sem inline, marcação de idioma, modo da medição, CSP,
                       # âncoras, destinos dos botões, marca: og:image, favicon e imagem social, e a página noindex sem
-                      # canonical, alternate nem og:*; a regra 8, os arquivos da hospedagem; e a regra 9, o rodapé com
-                      # os outros produtos de PRODUTOS), rodado no build de cada
+                      # canonical, alternate nem og:*; a regra 8, os arquivos da hospedagem; a regra 9, o rodapé com
+                      # os outros produtos de PRODUTOS; e a regra 10, nenhum {produto} sem o nome), rodado no build de cada
                       # site; hospedagem.mjs: gera em dist/ o _headers, o robots.txt, o sitemap.xml e a cópia
                       # en/404.html, antes do verificar-dist; conferir-hospedagem.mjs: confere o domínio no ar
                       # contra o `dist` (corpo, cabeçalhos, 404, descoberta, security.txt), rodado pelo deploy; csp.mjs: a

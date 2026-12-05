@@ -636,6 +636,23 @@ describe("verificarHtml: destinos externos dos botões (RF-06)", () => {
   });
 });
 
+describe("verificarHtml: nome do produto (regra 10)", () => {
+  it("recusa o marcador {produto} que não foi trocado, também na 404", () => {
+    const html = pagina({ corpo: "<p>O {produto} usa cookies.</p>" });
+    expect(verificarHtml(html)).toEqual([expect.stringContaining("{produto}")]);
+    const naoEncontrada = pagina({
+      cabeca: '<meta name="robots" content="noindex">',
+      corpo: "<p>Volte à página inicial do {produto}.</p>",
+    });
+    expect(verificarHtml(naoEncontrada)).toContainEqual(expect.stringContaining("{produto}"));
+  });
+
+  it("aceita o texto com o nome no lugar do marcador", () => {
+    const html = pagina({ corpo: "<p>O WebVigil usa cookies.</p>" });
+    expect(verificarHtml(html)).toEqual([]);
+  });
+});
+
 describe("verificarHtml: rodapé com os outros produtos (regra 9, RF-11)", () => {
   const WEB = "https://webvigil.ryanmorais.com.br";
   const MAIL = "https://mailvigil.ryanmorais.com.br";

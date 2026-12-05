@@ -10,26 +10,31 @@
  * servir com e sem medição (ADR-7).
  *
  * "Recusar" e "Aceitar" usam a mesma classe e a mesma regra de CSS: a única diferença é o rótulo
- * (RF-02). O estilo é o da alternativa A do mockup (contorno nos dois). Texto e título são os do
- * banner do domínio-pai; o que diz respeito à ferramenta e à mudança de escolha fica na política e
- * no controle do rodapé.
+ * (RF-02). O estilo é o da alternativa A do mockup (contorno nos dois). O título é o do banner do
+ * domínio-pai, e o texto, o dele dito pelo produto ("O WebVigil usa cookies…"), para falar como o
+ * resto da página; o que diz respeito à ferramenta e à mudança de escolha fica na política e no
+ * controle do rodapé.
  *
  * O ícone é um desenho próprio: um disco, uma mordida e quatro gotas, todos arcos de círculo. As gotas
  * giram no sentido contrário ao do disco, e por isso a regra de preenchimento padrão as deixa vazadas.
  */
 import type { Idioma } from "../idiomas";
 import { POLITICA } from "../politica";
+import { PRODUTOS, type Produto } from "../produtos";
 import { textos } from "../textos";
 
 export interface Props {
   /** Identificador de medição já validado por `validarIdMedicao`. */
   id: string;
   idioma: Idioma;
+  /** Produto da página: o texto fala dele pelo nome. */
+  produto: Produto;
 }
 
-const { id, idioma } = Astro.props;
+const { id, idioma, produto } = Astro.props;
 const t = textos[idioma].consentimento;
 const politica = POLITICA[idioma];
+const nome = PRODUTOS.find(({ id: outro }) => outro === produto)?.nome ?? produto;
 ---
 
 <section
@@ -50,7 +55,7 @@ const politica = POLITICA[idioma];
     {t.titulo}
   </h2>
   <p>
-    {`${t.texto} ${t.saibaMais} `}
+    {`${t.texto.replace("{produto}", nome)} ${t.saibaMais} `}
     <a href={politica.href}>
       {t.politica}
       {!politica.traduzida && ` ${t.foraDoIdioma}`}
