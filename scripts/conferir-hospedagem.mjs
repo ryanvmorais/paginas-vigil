@@ -21,6 +21,8 @@
 
 // @ts-check
 
+// @ts-check
+
 import { createHash } from "node:crypto";
 import { appendFile, readdir, readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";

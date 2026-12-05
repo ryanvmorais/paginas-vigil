@@ -7,6 +7,8 @@
  * para ele seguir o caminho certo.
  */
 
+// @ts-check
+
 import { lerEvento } from "./ferramentas.mjs";
 
 // Trechos protegidos (comparados em minúsculas e com "/") e o caminho certo de cada um.

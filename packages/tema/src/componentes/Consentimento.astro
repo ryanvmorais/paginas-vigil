@@ -201,15 +201,6 @@ const nome = PRODUTOS.find(({ id: outro }) => outro === produto)?.nome ?? produt
     background: var(--code);
   }
 
-  @media (min-width: 720px) {
-    .consentimento {
-      left: auto;
-      right: 20px;
-      bottom: 20px;
-      width: 392px;
-    }
-  }
-
   /*
    * Recuo do fim da página com o cartão aberto (WCAG 2.2, critério 2.4.11; spec 004, RF-11 e ADR-6).
    * Sem ele, o cartão cobria por inteiro os links do rodapé que recebiam o foco. O `--recuo-consentimento`
@@ -235,6 +226,15 @@ const nome = PRODUTOS.find(({ id: outro }) => outro === produto)?.nome ?? produt
     .consentimento {
       max-height: 60vh;
       overflow-y: auto;
+    }
+  }
+
+  @media (width >= 720px) {
+    .consentimento {
+      left: auto;
+      right: 20px;
+      bottom: 20px;
+      width: 392px;
     }
   }
 </style>

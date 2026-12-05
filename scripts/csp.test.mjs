@@ -6,9 +6,11 @@
  * nenhum caso `unsafe-inline`, `unsafe-eval` ou o curinga `*` sozinho.
  */
 
+// @ts-check
+
 import { describe, expect, it } from "vitest";
 
-import { validarIdMedicao } from "../packages/tema/src/medicao";
+import { validarIdMedicao } from "../packages/tema/src/medicao.ts";
 import { medicaoValida, politicaCsp, urlPermitida } from "./csp.mjs";
 
 const DIRETIVAS_FECHADAS = [

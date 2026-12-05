@@ -6,6 +6,8 @@
  * sitemap traz as duas páginas com o trio de `hreflang`; e a escrita em disco usa uma pasta temporária.
  */
 
+// @ts-check
+
 import { spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";

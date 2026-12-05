@@ -122,14 +122,15 @@ const t = textos[idioma];
     flex: none;
   }
 
-  /* Seletor de idioma e menu lado a lado, a 8 px um do outro (ADR-1). */
+  /* Seletor de idioma e menu lado a lado, a 8 px um do outro (ADR-1 da spec 004). */
   .acoes {
     display: flex;
     align-items: center;
     gap: 8px;
   }
 
-  /* Navegação em linha só a partir de 720 px (ADR-5); abaixo disso vale o menu do celular. */
+  /* Navegação em linha só a partir de 720 px (ADR-5 da spec 002); abaixo disso vale o menu do
+   * celular. */
   .navegacao {
     display: none;
     gap: 24px;
@@ -193,9 +194,10 @@ const t = textos[idioma];
     transform: translateY(-5px) rotate(-45deg);
   }
 
-  /* Véu (ADR-1 da spec 004): nasce do próprio `<summary>`, então um toque nele fecha o menu mesmo sem
-   * JavaScript. Ancora-se no cabeçalho como o painel e fica sob ele, que vem depois na marcação; cobre
-   * do fim do cabeçalho até o fim da tela, porque a página não rola com o menu aberto (regra abaixo). */
+  /* Véu (ADR-10 da spec 004): nasce do próprio `<summary>`, então um toque nele fecha o menu mesmo
+   * sem JavaScript. Ancora-se no cabeçalho como o painel e fica sob ele, que vem depois na
+   * marcação; cobre do fim do cabeçalho até o fim da tela, porque a página não rola com o menu
+   * aberto (regra abaixo). */
   details[open] > .menu-botao::before {
     content: "";
     position: absolute;
@@ -204,24 +206,6 @@ const t = textos[idioma];
     height: 100dvh;
     background: var(--veu);
     cursor: default;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .traco {
-      transition:
-        transform 0.2s ease,
-        opacity 0.2s ease;
-    }
-
-    details[open] > .menu-botao::before {
-      transition: opacity 0.2s ease;
-    }
-
-    @starting-style {
-      details[open] > .menu-botao::before {
-        opacity: 0;
-      }
-    }
   }
 
   .menu-painel {
@@ -248,6 +232,24 @@ const t = textos[idioma];
     color: var(--text);
     font-weight: 500;
     text-decoration: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .traco {
+      transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+    }
+
+    details[open] > .menu-botao::before {
+      transition: opacity 0.2s ease;
+    }
+
+    @starting-style {
+      details[open] > .menu-botao::before {
+        opacity: 0;
+      }
+    }
   }
 
   @media (min-width: 720px) {

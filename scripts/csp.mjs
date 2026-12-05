@@ -10,6 +10,8 @@
  * `unsafe-inline`, `unsafe-eval`, nonce ou `*` (RNF-01): todo script e todo estilo são arquivos.
  */
 
+// @ts-check
+
 // Domínios do Google Analytics 4, na lista da documentação de CSP estrita do Google. Se o Google
 // exigir mais um, ele entra aqui, no teste e na documentação: nunca como `*`.
 const SCRIPT_GOOGLE = ["https://www.googletagmanager.com"];
