@@ -5,9 +5,9 @@ As Páginas Vigil são construídas com spec-driven development. Cada funcionali
 ## Convenções
 
 - **Numeração:** `NNN` sequencial, três dígitos (`001`, `002`, …), na ordem em que as specs são abertas. O nome é curto e em português (`001-fundacao`).
-- **Arquivos:** cada spec tem `requirements.md` (o quê e por quê), `design.md` (como) e `tasks.md` (a quebra executável). Os três levam o mesmo frontmatter: `feature`, `status`, `date`, `related`, `origin`. Uma spec pode ter arquivos de apoio citados nas tarefas (a `004` e a `005` têm o `fatos.md`, o inventário das afirmações conferidas contra a ferramenta).
+- **Arquivos:** cada spec tem `requirements.md` (o quê e por quê), `design.md` (como) e `tasks.md` (a quebra executável). Os três levam o mesmo frontmatter: `feature`, `status`, `date`, `related`, `origin`. Uma spec pode ter arquivos de apoio citados nas tarefas (a `004`, a `005` e a `007` têm o `fatos.md`, o inventário das afirmações conferidas contra a ferramenta).
 - **Fases e portões:** `requirements → design → tasks → implementação`. Cada fase termina com aprovação humana explícita antes de a próxima começar.
-- **Status válidos:** `rascunho` → `aprovado` → `em andamento` → `concluído`. `origin: conception` para spec escrita antes da implementação; `reverse-engineering` só para documentar algo já terminado.
+- **Status válidos:** `rascunho` → `aprovado` → `em andamento` → `concluído`. `origin: concepção` para spec escrita antes da implementação; `engenharia reversa` só para documentar algo já terminado.
 - **Critério de aceite:** Given / When / Then, um item por cenário.
 - **Rastreabilidade:** requisitos são `RF-NN` (funcional) e `RNF-NN` (não funcional). Cada tarefa e cada decisão de design cita o requisito que atende.
 - **Idioma:** as specs são em português, como o código.

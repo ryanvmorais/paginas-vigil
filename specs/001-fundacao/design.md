@@ -4,7 +4,7 @@ status: concluído
 date: 2026-11-05
 related:
   - 001-fundacao/requirements.md
-origin: reverse-engineering
+origin: engenharia reversa
 ---
 
 # 001 — Fundação — design

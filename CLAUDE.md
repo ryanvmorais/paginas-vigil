@@ -64,69 +64,40 @@ comando por `;`); no bash, `PUBLIC_GA_MEASUREMENT_ID=G-TESTE12345 pnpm --filter 
 
 ## Arquitetura
 
-```text
-packages/tema/        # tema e utilidades compartilhados pelos sites
-  src/idiomas.ts      # IDIOMAS e chavesFaltantes: confere a paridade pt/en dos dicionários
-  src/medicao.ts      # validarIdMedicao: só o formato G-XXXXXXXXXX liga a medição
-  src/politica.ts     # endereço da política de privacidade do domínio-pai e domínio do cookie de escolha
-  src/produtos.ts     # PRODUTOS (os sites, numa lista só) e outrosProdutos (os links do rodapé); os imports levam
-                      # `.ts` porque o verificar-dist o carrega direto no Node
-  src/consentimento.ts # núcleo puro do consentimento: escolha, cookie, Consent Mode e gtag, tudo injetado
-                      # (cada módulo .ts tem o teste ao lado, em *.test.ts)
-  src/caminhos.ts     # troca o idioma e calcula o caminho da outra versão da página (links e seletor)
-  src/palavras.ts     # envolve cada palavra de um comando num span, para a linha não quebrar no hífen (Passos)
-  src/titulo.ts       # separa o fim colado (U+00A0) do título do Topo, que só fica junto de 360 px para cima
-  src/textos.ts       # rótulos que o próprio tema emite (seletor de idioma, navegação, botão de copiar)
-  src/layouts/        # Pagina.astro: casca da página (head, SEO bilíngue, cabeçalho, rodapé); `indexavel={false}` (a 404)
-                      # emite noindex e tira canonical, alternate e og:*
-  src/componentes/    # blocos .astro compartilhados: Aviso, Botao, Cabecalho, ChamadaFinal, Comando,
-                      # Consentimento, FiguraRelatorio, Grupos, Limites, NaoEncontrada (a 404), Passos, Rodape, Secao,
-                      # SeletorIdioma, Terminal, Topo
-  src/scripts/        # copiar.ts (botão de copiar), menu.ts (fecha o menu do celular) e consentimento.ts (banner,
-                      # cookie e gtag.js), empacotados pelo Astro em arquivo externo; o teste ao lado roda no
-                      # DOM do happy-dom (`@vitest-environment` no arquivo) e confere os ganchos `data-*` do .astro
-  src/estilos/        # fontes.css, tokens.css, base.css e terminal.css: estilos globais; os três primeiros
-                      # vêm pelo layout e o terminal.css pelo Terminal.astro. A escala tipográfica são os
-                      # cinco tokens --fs-* de tokens.css: texto novo usa um deles (os títulos têm tamanho próprio)
-  src/fontes/         # woff2 em subconjunto das três fontes, a licença OFL e o LEIAME de regeração
-apps/webvigil/        # site do WebVigil
-apps/mailvigil/       # site do MailVigil
-apps/tlsvigil/        # site do TLSVigil
-  src/pages/          # (em cada app) páginas Astro: português na raiz, inglês em en/ (index e 404)
-  src/textos.ts       # (em cada app) dicionários pt/en do site, com o teste de paridade em textos.test.ts
-  src/terminais.ts    # (em cada app) as saídas de terminal mostradas na página
-  src/componentes/    # (em cada app) Logo.astro, Vitrine.astro (a montagem das seções com o tema) e Erro404.astro
-  src/assets/relatorio/ # (webvigil e mailvigil) capturas do relatório por idioma, tamanho e esquema de cor (webvigil só
-                      # em inglês); o TLSVigil não tem relatório HTML e mostra a issue que a Action abre:
-                      # src/issue.ts (o conteúdo, com teste ao lado) e src/componentes/Issue.astro
-  public/             # (em cada app) a marca, servida na raiz do site: favicon.svg, apple-touch-icon.png (180 px) e
-                      # social-pt.png e social-en.png (1280 x 640, o og:image do layout); e o
-                      # .well-known/security.txt (RFC 9116), com o `Expires` que o teste obriga a renovar
-  wrangler.json       # (em cada app) o projeto na Cloudflare: domínio próprio, `dist/` como ativos, 404, sem `workers.dev`
-  dist/               # (em cada app) build estático, gerado e fora do git
-.github/workflows/    # ci, codeql, dependency-review, pnpm-audit, lighthouse e deploy (publica e confere o que está no ar)
-.github/lighthouse/   # limites do Lighthouse CI por site e por formato (celular, desktop); producao-*.json medem o domínio no ar
-.github/              # também dependabot.yml, ISSUE_TEMPLATE/ (bug e funcionalidade) e pull_request_template.md
-.githooks/            # pre-commit: o portão de qualidade em modo verificação
-scripts/              # verificar-dist.mjs: confere o HTML gerado (sem inline, marcação de idioma, modo da medição, CSP,
-                      # âncoras, destinos dos botões, marca: og:image, favicon e imagem social, e a página noindex sem
-                      # canonical, alternate nem og:*; a regra 8, os arquivos da hospedagem; a regra 9, o rodapé com
-                      # os outros produtos de PRODUTOS; e a regra 10, nenhum {produto} sem o nome), rodado no build de cada
-                      # site; hospedagem.mjs: gera em dist/ o _headers, o robots.txt, o sitemap.xml e a cópia
-                      # en/404.html, antes do verificar-dist; conferir-hospedagem.mjs: confere o domínio no ar
-                      # contra o `dist` (corpo, cabeçalhos, 404, descoberta, security.txt), rodado pelo deploy; csp.mjs: a
-                      # política de segurança de conteúdo, fonte única, e medicaoValida, o formato do
-                      # identificador (cada .mjs tem o teste ao lado)
-docs/images/          # capa dos READMEs, uma por idioma (o topo dos sites no ar, 1280 x 640); a versão pt é a social preview
-test/                 # testes do repositório: impessoalidade.test.ts (ver "Convenções"), marca.test.ts (o traçado do
-                      # logo igual no cabeçalho e no favicon; dimensões das imagens), csp.test.ts (a URL do gtag.js
-                      # cabe na CSP com medição e não cabe sem), hospedagem.test.ts (o wrangler.json de cada app),
-                      # lighthouse-producao.test.ts (os limites de produção iguais aos do build), terminal.test.ts
-                      # (a saída não é recortada no celular e usa só as tags e cores do terminal.css), produtos.test.ts
-                      # (o endereço de cada produto é o `site` do astro.config.mjs do app) e workflow-deploy.test.ts (o
-                      # que o deploy.yml não pode mudar sem querer)
-.claude/              # hooks do Claude Code (ver "Qualidade e automação")
-```
+Um workspace pnpm em duas camadas, num sentido só: os sites importam do tema, nunca o contrário.
+`packages/tema/` tem o que os três sites compartilham: o layout `Pagina.astro` (head, SEO bilíngue,
+cabeçalho e rodapé; `indexavel={false}`, usado pela 404, emite `noindex` e tira canonical,
+alternate e `og:*`), os componentes `.astro`, os estilos globais, os scripts de navegador
+(`src/scripts/`, empacotados em arquivo externo) e os módulos `.ts` puros, cada um com o teste ao
+lado. Cada `apps/<site>/` só monta o tema: os dicionários pt/en em `src/textos.ts`, as saídas de
+terminal em `src/terminais.ts`, a `Vitrine.astro` que encadeia as seções e a marca em `public/`. O
+que muda de um produto para outro chega por props ou pela lista `PRODUTOS` de
+`packages/tema/src/produtos.ts`.
+
+Fora dos sites, `scripts/` roda no Node, sem o Astro: `hospedagem.mjs` gera os arquivos da
+hospedagem em `dist/`, `verificar-dist.mjs` confere o HTML gerado no fim do build de cada site
+(as regras numeradas no cabeçalho dele) e `conferir-hospedagem.mjs` compara o domínio no ar com o
+`dist`, no deploy. Por isso os imports de `produtos.ts` levam `.ts`: o `verificar-dist` o carrega
+direto no Node. Os testes em `test/` guardam o que atravessa o repositório inteiro, como a
+impessoalidade, a marca, a CSP, a hospedagem, as quebras de linha e o alto contraste.
+
+| Vai mexer em…                          | Leia antes                                                                                                                |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Texto de um site                       | `apps/<site>/src/textos.ts` e o teste de paridade ao lado: toda chave existe nos dois idiomas                             |
+| Componente ou estilo do tema           | `specs/002-tema/design.md`; a escala tipográfica são os cinco tokens `--fs-*` de `tokens.css`, e texto novo usa um deles  |
+| Script de navegador                    | o teste ao lado, que roda no DOM do happy-dom (`@vitest-environment`) e confere os ganchos `data-*` do `.astro`           |
+| Medição, banner ou cookie de escolha   | `specs/003-medicao/`; o núcleo puro é `packages/tema/src/consentimento.ts`, e o DOM, `src/scripts/consentimento.ts`       |
+| Cabeçalho HTTP, CSP ou domínio externo | `scripts/csp.mjs` e `scripts/hospedagem.mjs`, e as armadilhas abaixo                                                      |
+| Produto novo ou endereço de um site    | `packages/tema/src/produtos.ts` e o `site` do `astro.config.mjs` do app (`test/produtos.test.ts` confere os dois)         |
+| Saída de terminal                      | `apps/<site>/src/terminais.ts` e `test/terminal.test.ts` (sem recorte no celular; só as tags e cores do `terminal.css`)   |
+| Logo, título ou imagem social          | `test/marca.test.ts` e a armadilha das imagens sociais, abaixo                                                            |
+| Capturas do relatório (ou a issue)     | `apps/<site>/src/assets/relatorio/`; o TLSVigil não tem relatório HTML e mostra a issue de `src/issue.ts`                 |
+| `security.txt`                         | `apps/<site>/public/.well-known/`; o teste obriga a renovar o `Expires`                                                   |
+| Deploy ou hospedagem na Cloudflare     | `specs/006-hospedagem/`, o `wrangler.json` de cada app e `test/workflow-deploy.test.ts`                                   |
+| Limites do Lighthouse                  | `.github/lighthouse/` (por site e formato); `test/lighthouse-producao.test.ts` obriga os de produção a seguir os do build |
+| Capa dos READMEs                       | `docs/images/` (o topo dos sites no ar, 1280 x 640, uma por idioma; a versão pt é a social preview)                       |
+| Fonte, ou texto com caractere novo     | `packages/tema/src/fontes/`: os woff2 são subconjuntos, e o LEIAME de lá diz como regerá-los                              |
+| Tecnologia nova                        | [docs/stack.md](docs/stack.md)                                                                                            |
 
 - **Mapa da stack:** [docs/stack.md](docs/stack.md) explica cada tecnologia e o porquê da escolha.
 - **Páginas estáticas em Astro**, sem framework de interface, sem Tailwind e sem biblioteca de i18n.

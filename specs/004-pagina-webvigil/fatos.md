@@ -3,7 +3,7 @@ feature: Página do WebVigil — revisão completa de texto, fatos, imagens, lin
 status: concluído
 date: 2026-11-06
 related: [002-tema, 003-medicao]
-origin: conception
+origin: concepção
 ---
 
 # 004 — Página do WebVigil: inventário de fatos

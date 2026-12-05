@@ -4,6 +4,8 @@
  * Usam HTML montado aqui mesmo, sem tocar o disco do build (spec 002, seção Testes).
  */
 
+// @ts-check
+
 import { spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";

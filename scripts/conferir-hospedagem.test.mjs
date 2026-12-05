@@ -6,6 +6,8 @@
  * ADR-6). `esperar` é falso e só conta as pausas, então nenhum teste espera de verdade.
  */
 
+// @ts-check
+
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

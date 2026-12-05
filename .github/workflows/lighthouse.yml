@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 # Lighthouse CI sobre o build estático de cada site (`apps/<site>/dist`): mede desempenho,
-# acessibilidade, boas práticas e SEO de todas as páginas do build, em celular e em desktop, com
-# 3 medições e a mediana. Limites em .github/lighthouse/<site>-{mobile,desktop}.json.
+# acessibilidade, boas práticas e SEO das duas páginas indexáveis (a inicial em cada idioma; a 404
+# tem `noindex`, que reprova a auditoria de SEO), em celular e em desktop, com 3 medições e a
+# mediana. Limites em .github/lighthouse/<site>-{mobile,desktop}.json.
 # NÃO é check obrigatório: a nota varia em runner compartilhado. O que ele pega é regressão de
 # carga, de acessibilidade e de estrutura antes do deploy.
 # O `@lhci/cli` vem por `npx` numa variável, e não como dependência do package.json: a árvore dele

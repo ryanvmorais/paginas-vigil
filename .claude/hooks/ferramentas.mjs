@@ -1,4 +1,3 @@
-// @ts-check
 /**
  * @file Utilitários compartilhados pelos hooks do Claude: raiz do projeto, leitura do evento
  * e execução das ferramentas de desenvolvimento.
@@ -7,6 +6,8 @@
  * `pnpm exec`: o hook roda a cada edição, e assim evita o custo de subir o pnpm e a diferença
  * entre `.cmd` (Windows) e shell script (Unix).
  */
+
+// @ts-check
 
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";

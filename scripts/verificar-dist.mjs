@@ -41,6 +41,8 @@
  * `verificarHtml` é pura (recebe o HTML, devolve os problemas) para poder ser testada sem disco.
  */
 
+// @ts-check
+
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -397,7 +399,9 @@ const conferirRodape = (html, tags) => {
     .filter(({ nome }) => nome === "a")
     .map(({ atributos }) => atributos.get("href") ?? "")
     .filter(levaAProduto);
-  const esperados = outrosProdutos(produto, idioma).map(({ href }) => href);
+  // O `some` acima garante que `produto` é um id de `PRODUTOS`; o tipo não acompanha a checagem.
+  const id = /** @type {import("../packages/tema/src/produtos.ts").Produto} */ (produto);
+  const esperados = outrosProdutos(id, idioma).map(({ href }) => href);
   if (encontrados.join(" ") !== esperados.join(" ")) {
     return [
       `rodapé leva a [${encontrados.join(", ")}]; o esperado de ${produto} em ${idioma} é [${esperados.join(", ")}]`,
@@ -407,7 +411,8 @@ const conferirRodape = (html, tags) => {
 };
 
 /**
- * Confere um documento HTML contra as regras de "sem inline", de medição, de CSP, de âncoras, de destinos, de rodapé e de marcação de idioma.
+ * Confere um documento HTML contra as regras do cabeçalho que se leem na página: da 1 à 7 (da 7, o
+ * `og:image`), a 9 e a 10. A página `noindex` troca a regra 2 pela conferência do contrário.
  *
  * @param {string} html - documento HTML completo
  * @returns {string[]} um texto por problema encontrado; vazio se o documento está correto
@@ -416,7 +421,7 @@ export const verificarHtml = (html) => {
   const tags = lerTags(html);
   const problemas = [];
 
-  // 1. Sem inline: nada de código, regra ou atributo de estilo direto no HTML.
+  // Regra 1, sem inline: nada de código, regra ou atributo de estilo direto no HTML.
   for (const { nome, atributos } of tags) {
     if (nome === "script" && !atributos.has("src")) {
       problemas.push("<script> sem src (código inline)");
@@ -429,7 +434,8 @@ export const verificarHtml = (html) => {
     }
   }
 
-  // 2. Modo de medição coerente e, com ele escolhido, todo recurso dentro da CSP do modo.
+  // Regras 3 e 4: modo de medição coerente e, com ele escolhido, todo recurso dentro da CSP
+  // do modo.
   const modo = conferirModoDeMedicao(tags);
   problemas.push(...modo.problemas);
   const politica = politicaCsp({ medicao: modo.comMedicao });
@@ -439,7 +445,7 @@ export const verificarHtml = (html) => {
     }
   }
 
-  // 3. Links e botões: âncoras com alvo e destinos externos sem repetição indevida.
+  // Regras 5 e 6, links e botões: âncoras com alvo e destinos externos sem repetição indevida.
   problemas.push(...conferirAncoras(tags), ...conferirDestinosDosBotoes(tags));
 
   // Regra 9, o rodapé: vale também na 404, por isso vem antes do desvio da página `noindex`.
@@ -450,14 +456,15 @@ export const verificarHtml = (html) => {
     problemas.push("marcador {produto} sem o nome do produto");
   }
 
-  // 4. Página fora dos buscadores (a 404): o contrário da marcação de idioma. Não pode ter versão
-  // "oficial" nem marcação de compartilhamento, e o `hreflang` do seletor de idioma não conta.
+  // Página fora dos buscadores (a 404): o contrário da regra 2, a marcação de idioma. Não pode
+  // ter versão "oficial" nem marcação de compartilhamento, e o `hreflang` do seletor de idioma
+  // não conta.
   if (ehNoindex(tags)) {
     problemas.push(...conferirSemIndexacao(tags));
     return problemas;
   }
 
-  // 5. Marcação de idioma: só em página que declara `hreflang`.
+  // Regra 2, a marcação de idioma: só em página que declara `hreflang`.
   if (!tags.some(({ atributos }) => atributos.has("hreflang"))) {
     return problemas;
   }
@@ -483,7 +490,7 @@ export const verificarHtml = (html) => {
   if (!temOgLocale) {
     problemas.push('falta <meta property="og:locale">');
   }
-  // 7. Marca: sem `og:image` o link do site compartilhado aparece sem imagem.
+  // Regra 7, a marca: sem `og:image` o link do site compartilhado aparece sem imagem.
   const temOgImage = tags.some(
     ({ nome, atributos }) =>
       nome === "meta" &&

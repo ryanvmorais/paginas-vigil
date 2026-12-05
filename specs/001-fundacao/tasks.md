@@ -5,7 +5,7 @@ date: 2026-11-05
 related:
   - 001-fundacao/requirements.md
   - 001-fundacao/design.md
-origin: reverse-engineering
+origin: engenharia reversa
 ---
 
 # 001 — Fundação — Tasks

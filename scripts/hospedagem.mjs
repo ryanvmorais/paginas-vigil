@@ -14,6 +14,8 @@
  * puras (recebem os dados, devolvem o texto) para poderem ser testadas sem disco.
  */
 
+// @ts-check
+
 import { access, copyFile, mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";

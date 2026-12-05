@@ -14,6 +14,8 @@
  *   para nunca entrar em laço infinito.
  */
 
+// @ts-check
+
 import { spawnSync } from "node:child_process";
 
 import { RAIZ, dependenciasInstaladas, lerEvento, rodar } from "./ferramentas.mjs";

@@ -3,7 +3,7 @@ feature: Medição com consentimento — Google Analytics 4 em Consent Mode, ban
 status: concluído
 date: 2026-11-06
 related: [001-fundacao, 002-tema]
-origin: conception
+origin: concepção
 ---
 
 # 003 — Medição
