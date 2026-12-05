@@ -67,7 +67,9 @@ a reserva foi retirada; o cartão pode cobrir o fim do rodapé até o visitante 
 
 **Texto e ícone.** O banner repete o título, o texto e o ícone do banner do site principal: "Utilizo cookies
 para entender quais conteúdos são mais acessados e melhorar o site. Eles só são ativados se você aceitar.
-Saiba mais na Política de Privacidade." O inglês é tradução deste texto e usa "I use cookies…". Como o texto
+Saiba mais na Política de Privacidade." O inglês é tradução deste texto e usa "I use cookies…". **Revisto em
+2026-12-05:** o texto deixou a primeira pessoa e fala do produto pelo nome ("O WebVigil usa cookies…",
+"WebVigil uses cookies…"), como o resto da página; o título e o ícone seguem os do site principal. Como o texto
 não cita o Google Analytics nem a possibilidade de mudar a escolha, isso fica na política (que nomeia a
 ferramenta) e no controle "Gerenciar cookies" do rodapé, sempre visível quando há medição. O ícone é o
 `cookie-bite` do Font Awesome Free (licença CC BY 4.0, que exige atribuição): vai como SVG embutido no

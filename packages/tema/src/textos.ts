@@ -42,8 +42,9 @@ const pt = {
   },
   consentimento: {
     titulo: "Privacidade & Cookies",
+    // `{produto}` é trocado pelo nome do produto do site, como na frase da 404.
     texto:
-      "Utilizo cookies para entender quais conteúdos são mais acessados e melhorar o site. Eles só são ativados se você aceitar.",
+      "O {produto} usa cookies para entender quais conteúdos são mais acessados e melhorar o site. Eles só são ativados se você aceitar.",
     saibaMais: "Saiba mais na",
     politica: "Política de Privacidade",
     foraDoIdioma: "(em português)",
@@ -82,7 +83,7 @@ const en: TextosTema = {
   consentimento: {
     titulo: "Privacy & Cookies",
     texto:
-      "I use cookies to understand which content is most visited and to improve the site. They are only enabled if you accept.",
+      "{produto} uses cookies to understand which content is most visited and to improve the site. They are only enabled if you accept.",
     saibaMais: "Learn more in the",
     politica: "Privacy Policy",
     foraDoIdioma: "(in Portuguese)",

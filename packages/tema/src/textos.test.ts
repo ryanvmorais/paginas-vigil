@@ -22,6 +22,11 @@ describe("textos do tema", () => {
     }
   });
 
+  it("fala do produto pelo nome no banner, nos dois idiomas", () => {
+    expect(textos.pt.consentimento.texto).toMatch(/^O \{produto\} usa cookies /);
+    expect(textos.en.consentimento.texto).toMatch(/^\{produto\} uses cookies /);
+  });
+
   it("não deixa nenhum texto vazio", () => {
     for (const idioma of ["pt", "en"] as const) {
       const vazios = JSON.stringify(textos[idioma]).includes('""');

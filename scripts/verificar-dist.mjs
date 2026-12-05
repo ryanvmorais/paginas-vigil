@@ -2,7 +2,7 @@
  * @file Confere o HTML que o build do Astro gerou: sem inline, com a marcação de idioma, com a medição
  * coerente e com todo recurso dentro da política de segurança de conteúdo (CSP).
  *
- * Nove regras (mais a da página `noindex`), todas guardadas aqui para não dependerem de alguém
+ * Dez regras (mais a da página `noindex`), todas guardadas aqui para não dependerem de alguém
  * lembrar (specs 002, 003, 004, 006 e 007):
  *
  * 1. **Sem inline (RNF-01).** A política de segurança de conteúdo (CSP) do deploy não vai permitir
@@ -28,6 +28,9 @@
  * 9. **Rodapé (RF-11, spec 007).** Em página com `data-produto` no `<html>`, o `<footer>` leva aos outros
  *    produtos de `PRODUTOS`, na ordem da lista e no idioma da página, e não ao próprio. É aqui, no HTML
  *    gerado, que um app que passasse ao rodapé o produto errado apareceria.
+ * 10. **Nome do produto.** Nenhuma página leva o marcador `{produto}`: os textos do tema que falam do
+ *    produto (o banner e a frase da 404) o trocam pelo nome, e um componente que esquecesse a troca
+ *    mostraria o marcador ao visitante.
  *
  * Página com `<meta name="robots" content="noindex">` (a 404, spec 006) segue o caminho oposto
  * das regras 2 e 7: não pode ter `canonical`, `alternate` nem `og:*`; as demais regras valem como
@@ -441,6 +444,11 @@ export const verificarHtml = (html) => {
 
   // Regra 9, o rodapé: vale também na 404, por isso vem antes do desvio da página `noindex`.
   problemas.push(...conferirRodape(html, tags));
+
+  // Regra 10, o nome do produto: também vale na 404, cuja frase leva o marcador no tema.
+  if (html.includes("{produto}")) {
+    problemas.push("marcador {produto} sem o nome do produto");
+  }
 
   // 4. Página fora dos buscadores (a 404): o contrário da marcação de idioma. Não pode ter versão
   // "oficial" nem marcação de compartilhamento, e o `hreflang` do seletor de idioma não conta.
