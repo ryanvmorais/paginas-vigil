@@ -4,7 +4,7 @@
 #   qualidade  espelha o pre-commit local (.githooks/pre-commit) e confere o build de cada
 #              site, sem e com medição: prettier, eslint, typecheck, testes e build. Verde aqui
 #              significa o mesmo que verde num clone limpo
-#   seguranca  `pnpm audit` sobre o lockfile (as exceções aceitas ficam em pnpm-workspace.yaml)
+#   seguranca  `pnpm audit` sobre o lockfile; só alta e crítica reprovam
 # O Node vem do `engines` do package.json (>=26) e o pnpm do campo `packageManager`.
 name: CI
 
