@@ -137,7 +137,7 @@ Nenhum arquivo muda: a spec registra o que o PR #1 entregou. As páginas em `app
 
 ## Limites conhecidos
 
-- **Exceção do `pnpm audit`:** o `minimatch` 10.x (GHSA-g3hv-75wg-m249) está aceito, só em desenvolvimento, até o ESLint e o `typescript-eslint` aceitarem a 11. O motivo e a condição de saída estão comentados no `pnpm-workspace.yaml`.
+- **Exceção do `pnpm audit`:** o `minimatch` 10.x (GHSA-g3hv-75wg-m249) está aceito, só em desenvolvimento, até o ESLint e o `typescript-eslint` aceitarem a 11. O motivo e a condição de saída ficaram comentados no `pnpm-workspace.yaml` até a exceção sair, em 2026-12, quando o lock já trazia o `minimatch` 11.
 
 ## Testes
 

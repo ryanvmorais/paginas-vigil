@@ -3,8 +3,7 @@
 # Existe porque o CI só roda em PR e o Dependabot nem sempre abre PR de correção: um CVE
 # publicado depois do último PR passaria despercebido. Run vermelho = vulnerabilidade alta ou
 # crítica no lockfile, a mesma régua do job `seguranca` e do `dependency-review`; o GitHub avisa
-# por e-mail quem editou o cron por último. As exceções aceitas ficam em pnpm-workspace.yaml, as
-# mesmas do job `seguranca` do CI.
+# por e-mail quem editou o cron por último.
 name: pnpm audit semanal
 
 on:
