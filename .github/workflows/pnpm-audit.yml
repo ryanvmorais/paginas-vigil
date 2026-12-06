@@ -1,9 +1,10 @@
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 # Auditoria semanal de CVE nas dependências (`pnpm audit` sobre o pnpm-lock.yaml).
 # Existe porque o CI só roda em PR e o Dependabot nem sempre abre PR de correção: um CVE
-# publicado depois do último PR passaria despercebido. Run vermelho = vulnerabilidade conhecida
-# no lockfile; o GitHub avisa por e-mail quem editou o cron por último. As exceções aceitas ficam
-# em pnpm-workspace.yaml, as mesmas do job `seguranca` do CI.
+# publicado depois do último PR passaria despercebido. Run vermelho = vulnerabilidade alta ou
+# crítica no lockfile, a mesma régua do job `seguranca` e do `dependency-review`; o GitHub avisa
+# por e-mail quem editou o cron por último. As exceções aceitas ficam em pnpm-workspace.yaml, as
+# mesmas do job `seguranca` do CI.
 name: pnpm audit semanal
 
 on:
@@ -46,4 +47,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Auditoria das dependências
-        run: pnpm audit
+        # Só alta e crítica reprovam: é a severidade que justifica furar a carência de uma semana
+        # (minimumReleaseAgeExclude). Baixa e moderada aparecem no log e esperam a correção chegar pela
+        # atualização normal, sem deixar o CI vermelho nem segurar o deploy.
+        run: pnpm audit --audit-level high

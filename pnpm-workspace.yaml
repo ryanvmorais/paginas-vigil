@@ -24,7 +24,8 @@ minimumReleaseAgeExclude:
 # carência acima não pega uma publicação maliciosa que fique mais de uma semana no ar.
 trustPolicy: no-downgrade
 
-# Avisos aceitos de propósito no `pnpm audit`, cada um com o motivo e a condição de saída.
+# Avisos aceitos de propósito no `pnpm audit`, cada um com o motivo e a condição de saída. O CI só
+# reprova a partir da severidade alta (`--audit-level high`); a lista abaixo vale em qualquer uma.
 #
 # GHSA-g3hv-75wg-m249: o `minimatch` 10.x (negação de serviço por amplificação de globs) vem do
 # ESLint 10 e do `typescript-eslint`, que exigem `^10.2`, e a correção só existe na 11. É
