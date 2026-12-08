@@ -149,7 +149,7 @@ describe("deploy.yml: execução", () => {
 
   it("usa um grupo de concorrência só e não cancela o deploy em andamento", () => {
     expect(SEM_COMENTARIOS).toMatch(
-      /^concurrency:\n {2}group: deploy\n {2}cancel-in-progress: false$/m,
+      /^concurrency:\n {2}group: deploy\n {2}cancel-in-progress: false\n {2}queue: max$/m,
     );
   });
 

@@ -31,9 +31,13 @@ permissions:
 
 # Um deploy por vez e nenhum cancelado no meio: interromper um `wrangler deploy` deixaria o site
 # num estado que ninguém conferiu. O mais velho não publica por último (passo "Conferir a ponta").
+# O `queue: max` deixa os deploys em fila: com o padrão, o grupo guarda um pendente só, e cada
+# run novo cancela o que esperava. Todo CI concluído com a branch `main` cria um run deste
+# workflow, mesmo o que o `if:` do job pula; com a fila, ele não tira a vez de ninguém.
 concurrency:
   group: deploy
   cancel-in-progress: false
+  queue: max
 
 env:
   # Mais de 7 dias de publicada (a 4.156.1 saiu em 2026-11-01; a 4.158.0 é de 2026-11-05). O
