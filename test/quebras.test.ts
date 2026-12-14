@@ -1,13 +1,15 @@
 /**
- * @file Teste das quebras de linha que a página não pode fazer: o título que estoura a 320 px e o
- * número separado da unidade.
+ * @file Teste das quebras de linha que a página não pode fazer: o título que estoura a 320 px, o
+ * rótulo do menu em duas linhas e o número separado da unidade.
  *
- * O título do topo cola as últimas palavras com espaço não separável; a 320 px o grupo colado é mais
- * largo que a coluna e a página rolava de lado (WCAG 1.4.10). O `Topo.astro` o põe num `span.junto` que
- * só fica junto de 360 px para cima. Este teste lê o componente, porque o Vitest não renderiza a
- * página; a largura em si só aparece num navegador estreito. Os dicionários são lidos como objetos:
- * cada texto que o visitante vê é percorrido em busca de número e unidade separados por espaço comum,
- * que deixa o "4" no fim de uma linha e "horas" na seguinte.
+ * O título do topo cola as últimas palavras com espaço não separável; a 320 px o grupo colado é
+ * mais largo que a coluna e a página rolava de lado (WCAG 1.4.10). O `Topo.astro` o põe num
+ * `span.junto` que só fica junto de 360 px para cima. A navegação do `Cabecalho.astro` aperta o
+ * espaço entre os itens de 720 a 800 px, onde o rótulo em português não cabia. Este teste lê os
+ * componentes, porque o Vitest não renderiza a página; a largura em si só aparece num navegador
+ * estreito. Os dicionários são lidos como objetos: cada texto que o visitante vê é percorrido em
+ * busca de número e unidade separados por espaço comum, que deixa o "4" no fim de uma linha e
+ * "horas" na seguinte.
  */
 
 import { readFileSync } from "node:fs";
@@ -29,6 +31,14 @@ const TOPO = readFileSync(
 
 /** O bloco `<style>` do componente, sem o frontmatter nem a marcação. */
 const ESTILO_TOPO = TOPO.slice(TOPO.indexOf("<style>"));
+
+const CABECALHO = readFileSync(
+  join(RAIZ, "packages", "tema", "src", "componentes", "Cabecalho.astro"),
+  "utf8",
+);
+
+/** O mesmo recorte, do cabeçalho. */
+const ESTILO_CABECALHO = CABECALHO.slice(CABECALHO.indexOf("<style>"));
 
 /** Número seguido de espaço comum e de uma unidade de tempo ou de tamanho. */
 const NUMERO_E_UNIDADE =
@@ -65,6 +75,18 @@ describe("título do topo", () => {
     expect(ESTILO_TOPO).toMatch(
       /@media \(max-width: 359px\) \{\s*\.junto \{\s*white-space: normal;\s*\}\s*\}/,
     );
+  });
+});
+
+describe("navegação do cabeçalho", () => {
+  it("aperta o espaço entre os itens só de 720 a 800 px, depois da regra geral", () => {
+    const geral = ESTILO_CABECALHO.search(/\n {2}\.navegacao \{[^}]*\bgap: 24px;[^}]*\}/);
+    const faixa = ESTILO_CABECALHO.search(
+      /@media \(min-width: 720px\) and \(max-width: 799\.98px\) \{\s*\.navegacao \{\s*gap: 16px;\s*\}\s*\}/,
+    );
+    expect(geral, "a regra geral, com 24 px").toBeGreaterThan(-1);
+    // As duas têm a mesma especificidade: a faixa só vale se vier depois.
+    expect(faixa, "a regra da faixa, com 16 px").toBeGreaterThan(geral);
   });
 });
 
