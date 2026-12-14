@@ -139,8 +139,10 @@ scripts/verificar-dist.mjs         # confere âncoras e destinos repetidos (ADR-
 
 ## Cabeçalho do celular
 
-A navegação do desktop (quatro links a partir de 720 px) continua como está, com o item novo "Relatório". Abaixo
-de 720 px, o `Cabecalho.astro` mostra o menu em vez dela:
+A navegação do desktop (quatro links a partir de 720 px) continua como está, com o item novo "Relatório".
+**Revisto em 2026-12-13:** de 720 a 800 px o espaço entre os links é de 16 px, e não de 24, porque em português
+os rótulos de mais de uma palavra quebravam em duas linhas até 742 px. Abaixo de 720 px, o `Cabecalho.astro`
+mostra o menu em vez dela:
 
 ```text
 <header>

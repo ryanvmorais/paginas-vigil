@@ -262,6 +262,14 @@ const t = textos[idioma];
     }
   }
 
+  /* De 720 a 742 px, com 24 px entre os itens, a navegação em português não cabia e os rótulos
+   * de mais de uma palavra quebravam em duas linhas. A faixa vai até 800 px para sobrar folga. */
+  @media (min-width: 720px) and (max-width: 799.98px) {
+    .navegacao {
+      gap: 16px;
+    }
+  }
+
   /* Com o menu aberto a página não rola: o véu continua cobrindo a tela e o painel, junto do cabeçalho.
    * Só abaixo de 720 px, onde o menu existe. */
   @media (max-width: 719.98px) {
