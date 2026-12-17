@@ -131,10 +131,11 @@ describe("impessoalidade: o nome do mantenedor", () => {
 // Comandos de skills pessoais: quem clona o repositório não os tem. O `(?<![\w/.-])` deixa passar
 // caminhos como `docs/stack.md` e `../specs/`.
 const COMANDOS_PESSOAIS =
-  /(?<![\w/.-])\/(spec|idioma|estilo-arquivos|fechar-sessao|atualizar-docs|atualizar-dependencias|atualizar-ferramentas|auditoria-[a-z]+|enxugar-memoria|revisar-dependabot|limpar-branches|nova-interface|novo-projeto|preparar-release|qualidade(?:-python)?|stack)(?![\w-])/;
+  /(?<![\w/.-])\/(spec|idioma|estilo-arquivos|fechar-sessao|atualizar-docs|atualizar-dependencias|atualizar-ferramentas|auditoria-[a-z]+|enxugar-[a-z]+|retrospectiva|revisar-dependabot|limpar-branches|nova-interface|novo-projeto|preparar-release|qualidade(?:-python)?|stack)(?![\w-])/;
 
-// Pastas e caminhos da máquina de quem mantém o projeto.
-const CAMINHOS_PESSOAIS = /orientacoes-pessoais|~\/\.claude|[A-Za-z]:[\\/]Users[\\/]/;
+// Pastas e caminhos da máquina de quem mantém o projeto, e as regras que só valem lá.
+const CAMINHOS_PESSOAIS =
+  /orientacoes-pessoais|~[\\/]\.claude|[A-Za-z]:[\\/]Users[\\/]|\/home\/ryan|CLAUDE\.md global|regra global/;
 
 // Padrões do fluxo pessoal do mantenedor. A quem clona importa o fato por trás (por exemplo, "o scan
 // escreve no app de teste"), não quem autoriza ou avisa.
@@ -231,6 +232,8 @@ const ACUSA: [string, RegExp, string[]][] = [
       "rode /atualizar-ferramentas antes",
       "rode /auditoria-testes antes",
       "rode /enxugar-memoria antes",
+      "rode /enxugar-skill antes",
+      "rode /retrospectiva antes",
       "rode /revisar-dependabot antes",
       "rode /limpar-branches antes",
       "rode /nova-interface antes",
@@ -245,7 +248,16 @@ const ACUSA: [string, RegExp, string[]][] = [
   [
     "os caminhos pessoais",
     CAMINHOS_PESSOAIS,
-    ["em orientacoes-pessoais/", "em ~/.claude/skills", "em C:\\Users\\x", "em c:/Users/x"],
+    [
+      "em orientacoes-pessoais/",
+      "em ~/.claude/skills",
+      "em ~\\.claude\\skills",
+      "em C:\\Users\\x",
+      "em c:/Users/x",
+      "em /home/ryan/projetos",
+      "no CLAUDE.md global",
+      "pela regra global",
+    ],
   ],
   [
     "o fluxo pessoal",
@@ -302,7 +314,11 @@ const DEIXA_PASSAR: [string, RegExp, string[]][] = [
       "/qualidade-x",
     ],
   ],
-  ["os caminhos pessoais", CAMINHOS_PESSOAIS, ["orientacoes pessoais", "~/claude", "C:Users\\x"]],
+  [
+    "os caminhos pessoais",
+    CAMINHOS_PESSOAIS,
+    ["orientacoes pessoais", "~/claude", "C:Users\\x", "/home/app", "a regra geral"],
+  ],
   ["o fluxo pessoal", FLUXO_PESSOAL, ["a autorização. O mantenedor", "avisar a equipe"]],
   ["a pendência interna", PENDENCIA_INTERNA, ["Pendente:", "**Pendentes:**"]],
   [
