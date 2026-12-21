@@ -25,7 +25,7 @@ Prettier · ESLint · astro check · Vitest ───────────┘
 
 O código dos sites e do pacote `tema`. O `tsc` confere os tipos em modo estrito; nos arquivos `.astro`, quem confere é o `astro check`.
 
-**Por que esta:** tipos pegam, antes do navegador, o erro de uma chave de texto que não existe ou de um dicionário com o formato errado. O projeto fica no 6.0 de propósito: `@astrojs/check` aceita só `^5 || ^6` e `typescript-eslint` aceita `<6.1`, então o TypeScript 7 espera essas duas ferramentas. Alternativa descartada: JavaScript com JSDoc, que perde a checagem nos arquivos `.astro`.
+**Por que esta:** tipos pegam, antes do navegador, o erro de uma chave de texto que não existe ou de um dicionário com o formato errado. O projeto fica no 6.0 de propósito: `@astrojs/check` aceita só `^5 || ^6` e `typescript-eslint` aceita `<6.1`. Alternativa descartada: JavaScript com JSDoc, que perde a checagem nos arquivos `.astro`.
 
 **Estudar:** `strict`, tipos de união e literais (`"pt" | "en"`), `as const`, tipos recursivos (o `Dicionario` do `tema`), `satisfies`.
 
