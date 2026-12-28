@@ -221,8 +221,9 @@ As versões compartilhadas moram no `catalog:` de `pnpm-workspace.yaml`.
 
 > Cuidado: `pnpm-workspace.yaml` guarda a configuração do pnpm 12 (o campo `pnpm` do `package.json` é
 > ignorado): `minimumReleaseAge` de uma semana e `trustPolicy: no-downgrade` (recusa versão publicada
-> com menos garantia que as anteriores). Um aviso aceito no `pnpm audit` entraria em
-> `auditConfig.ignoreGhsas`, com o motivo e a condição de saída comentados ali; hoje não há nenhum.
+> com menos garantia que as anteriores). O `overrides` força a versão corrigida de uma dependência
+> indireta quando o pacote que a puxa ainda pede a antiga. Um aviso aceito no `pnpm audit` entraria em
+> `auditConfig.ignoreGhsas`; hoje não há nenhum. Os dois levam o motivo e a condição de saída comentados ali.
 
 > Cuidado: o TypeScript fica no 6.0 de propósito, porque `@astrojs/check` e `typescript-eslint` ainda não
 > aceitam o 7. A subida depende de as duas ferramentas aceitarem o 7 e está registrada numa issue aberta.
