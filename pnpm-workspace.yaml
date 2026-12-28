@@ -15,6 +15,12 @@ minimumReleaseAge: 10080
 # carência acima não pega uma publicação maliciosa que fique mais de uma semana no ar.
 trustPolicy: no-downgrade
 
+# O `svgo` 4 (do `astro`) pede o `css-select` 6, preso ao `domutils` 3, e as correções das
+# vulnerabilidades altas só existem a partir do `domutils` 4.1.0, que o `css-select` 7 usa.
+# Sai quando o `svgo` pedir o `css-select` 7.
+overrides:
+  svgo@4>css-select: ^7.0.0
+
 # Versões compartilhadas pelo workspace: cada pacote escreve `catalog:` e a versão mora só aqui,
 # então os dois apps e a raiz nunca divergem.
 catalog:
